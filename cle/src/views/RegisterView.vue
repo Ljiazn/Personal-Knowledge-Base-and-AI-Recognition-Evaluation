@@ -3,7 +3,8 @@ import { uiText } from '@/i18n'
 
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
-import AppLogo from '@/components/AppLogo.vue'
+import BrandMark from '@/components/BrandMark.vue'
+import studyPhoto from '@/assets/seaside-study.jpg'
 import AppIcon from '@/components/AppIcon.vue'
 import { api, ApiClientError } from '@/api/client'
 import { toastStore } from '@/stores/toast'
@@ -57,8 +58,8 @@ async function submit() {
 </script>
 
 <template>
-  <div class="login-page register-page">
-    <RouterLink to="/" class="login-brand"><AppLogo /></RouterLink>
+  <div class="login-page register-page reading-login">
+    <RouterLink to="/" class="login-brand"><BrandMark />{{ uiText('个人知识库') }}</RouterLink>
     <section class="login-panel register-panel">
       <div class="login-copy">
         <span class="login-icon"><AppIcon name="users" :size="24" /></span>
@@ -85,7 +86,8 @@ async function submit() {
         </div>
         <label class="field-label">{{ uiText('确认密码') }}<input v-model="confirmation" class="field-input" type="password" autocomplete="new-password" required maxlength="72" :disabled="busy" /></label>
         <label class="account-remember"><input v-model="discoverable" type="checkbox" :disabled="busy" />{{ uiText('允许其他用户搜索到我') }}</label>
-        <p class="password-guide">{{ uiText('建议使用 12 位以上，并混合大小写、数字和符号。注册后，其他登录用户可以按用户名或昵称搜索你；可在「联系人与聊天」关闭。邮箱和私密笔记不会公开。') }}</p>
+        <p class="password-guide">{{ uiText('建议使用 12 位以上，并混合大小写、数字和符号。') }}</p>
+        <p class="password-guide">{{ discoverable ? uiText('其他用户可以搜索你。注册后可在「联系人与聊天」修改。') : uiText('已关闭搜索。注册后可在「联系人与聊天」重新开启。') }}</p>
         <p v-if="error" class="form-error">{{ uiText(error) }}</p>
         <button class="button button--dark button--full" type="submit" :disabled="busy">
           {{ busy ? uiText('正在创建…') : uiText('创建账号') }} <AppIcon v-if="!busy" name="arrow" :size="17" />
@@ -93,6 +95,6 @@ async function submit() {
       </form>
       <p class="login-register-link">{{ uiText('已有账号？') }}<RouterLink to="/login">{{ uiText('返回登录') }}</RouterLink></p>
     </section>
-    <aside class="login-aside research-login-note"><p class="research-eyebrow">KNOWLEDGE / AI EVALUATION</p><h2>{{ uiText('建立自己的') }}<br>{{ uiText('研究档案。') }}</h2><p>{{ uiText('用一个账号连接素材、模型和笔记，') }}<br>{{ uiText('让实验过程有据可查。') }}</p><ol><li>{{ uiText('01 / 整理素材') }}</li><li>{{ uiText('02 / 记录实验') }}</li><li>{{ uiText('03 / 回顾与复现') }}</li></ol><RouterLink to="/docs">{{ uiText('阅读使用文档 →') }}</RouterLink></aside>
+    <aside><img :src="studyPhoto" width="1086" height="1448" alt="" /><RouterLink to="/docs#first-session">{{ uiText('阅读使用文档 →') }}</RouterLink></aside>
   </div>
 </template>

@@ -75,8 +75,14 @@ async function submit() {
         </button>
       </form>
       <p v-if="!authStore.state.user" class="login-register-link"><RouterLink :to="recovering?'/login':'/login?mode=reactivate'">{{recovering?uiText('返回普通登录'):uiText('恢复暂时停用的账号')}}</RouterLink></p>
-      <p class="login-register-link"><RouterLink to="/forgot-password">{{ uiText('忘记密码？') }}</RouterLink></p><p class="login-register-link">{{ uiText('还没有账号？') }}<RouterLink to="/register">{{ uiText('创建账号') }}</RouterLink></p>
-      <p class="login-footnote">{{ uiText('初始账号由部署环境变量设置。首次登录后请修改默认密码。') }}</p>
+      <div class="login-help">
+        <details>
+          <summary>{{ uiText('忘记账号？') }}</summary>
+          <p>{{ uiText('可以直接用身份码或已验证的邮箱登录。若曾在这台设备记住账号，可从上方列表选择，也可以查看浏览器密码管理器中为本站保存的用户名。') }}</p>
+        </details>
+        <RouterLink to="/forgot-password">{{ uiText('忘记密码？') }}</RouterLink>
+      </div>
+      <p class="login-register-link">{{ uiText('还没有账号？') }}<RouterLink to="/register">{{ uiText('创建账号') }}</RouterLink></p>
     </section>
     <aside><img :src="studyPhoto" width="1086" height="1448" alt="" /><RouterLink to="/docs">{{ uiText('查看使用文档 →') }}</RouterLink></aside>
   </div>

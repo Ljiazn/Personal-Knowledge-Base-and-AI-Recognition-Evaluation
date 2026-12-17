@@ -51,12 +51,24 @@ const shortcuts = computed(() => [
 const preview = ref(false)
 const search = ref(false)
 const query = ref('')
+const toolList = ref<HTMLUListElement>()
+const toolInput = ref<HTMLInputElement>()
 const hits = computed(() => directory.value.flatMap(group => group.links.filter(([to, zh, en]) =>
   [zh, en, group.zh, group.en, to].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
 )))
 function openSearch() {
   query.value = ''
   search.value = true
+}
+function moveInSearch(event: KeyboardEvent) {
+  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+  const links = Array.from(toolList.value?.querySelectorAll('a') ?? [])
+  if (!links.length) return
+  event.preventDefault()
+  const current = links.findIndex(link => link === event.target)
+  const next = current + (event.key === 'ArrowDown' ? 1 : -1)
+  if (next === -1 || next === links.length) toolInput.value?.focus()
+  else links[next < 0 ? links.length - 1 : next]?.focus()
 }
 function shortcut(event: KeyboardEvent) {
   if (event.isComposing || event.defaultPrevented || event.key.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey)) return
@@ -138,12 +150,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
       <a href="#introduction">{{ uiText('返回顶部 ↑') }}</a>
     </div></footer>
     <DialogPanel v-if="search" :title="t('搜索功能', 'Find a tool')" @close="search = false">
-      <div class="tool-search">
-        <input v-model="query" type="search" class="field-input" autofocus maxlength="80"
+      <div class="tool-search" @keydown.up="moveInSearch" @keydown.down="moveInSearch">
+        <input ref="toolInput" v-model="query" type="search" class="field-input" autofocus maxlength="80"
           :placeholder="t('输入功能名称，如「笔记」', 'Type a tool name, e.g. notes')" :aria-label="t('功能名称', 'Tool name')"
           @keydown.esc="query && ($event.preventDefault(), query = '')"
           @keydown.enter="!$event.isComposing && hits[0] && $router.push(hits[0][0])" />
-        <ul><li v-for="[to, zh, en] in hits" :key="to"><RouterLink :to="to">{{ t(zh, en) }}</RouterLink></li></ul>
+        <p v-if="hits.length" class="key-hint">{{ t('↑ ↓ 选择功能，回车打开', '↑ ↓ to select, Enter to open') }}</p>
+        <ul ref="toolList"><li v-for="[to, zh, en] in hits" :key="to"><RouterLink :to="to">{{ t(zh, en) }}</RouterLink></li></ul>
         <p v-if="!hits.length" role="status">{{ t('没有匹配的功能。', 'No matching tools.') }} <button class="inline" @click="query = ''">{{ t('清空筛选', 'Clear search') }}</button></p>
       </div>
     </DialogPanel>

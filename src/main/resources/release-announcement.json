@@ -11,14 +11,14 @@
       "en": "The new home page introduces notes, vocabulary, code and image tools. Top shortcuts open familiar tools and recent updates link to the relevant release."
     },
     {
-      "zh": "按 Ctrl K 或点击放大镜，用中文或英文查找功能。按回车打开首项，按 Esc 清空搜索。点击「试用工作台」可查看交互示例。",
-      "en": "Press Ctrl K or use the search icon to find tools in Chinese or English. Enter opens the first match and Escape clears the query. Open the workspace preview for an interactive example."
+      "zh": "按 Ctrl K 或点击放大镜，用中文或英文查找功能。上下键选择，回车打开，输入框内按 Esc 清空搜索。点击「试用工作台」可查看交互示例。",
+      "en": "Press Ctrl K or use the search icon to find tools in Chinese or English. Select with the arrow keys, press Enter to open, or Escape in the field to clear your search. The workspace preview is interactive."
     }
   ],
   "fixed": [
     {
-      "zh": "修复手机上个人设置菜单撑宽页面、遮住标题的问题。小屏幕可左右滑动菜单切换栏目。",
-      "en": "Fixed the settings menu widening the page and overlapping headings on phones. Swipe the menu horizontally to change sections."
+      "zh": "修复手机上个人设置菜单撑宽页面、遮住标题的问题。小屏幕可左右滑动菜单切换栏目。平板上英文页面名和搜索按钮分行显示，避免重叠。",
+      "en": "Fixed settings overflow and overlapping headings on phones. Swipe the menu to change sections. On tablets, navigation wraps to keep the search button clear of the page title."
     },
     {
       "zh": "更新 DOMPurify 至 3.5.0，修复旧版模板内容净化问题。将开发工具 Vite 更新至 6.4.6，解决依赖检查报告的问题。",
@@ -26,6 +26,10 @@
     }
   ],
   "improved": [
+    {
+      "zh": "恢复系统鼠标样式。注册、切换账号、找回密码、站内信、群组、知识库和管理页面统一排版。登录页增加「忘记账号？」说明，注册时可直接看到搜索隐私选项的效果。",
+      "en": "Restored the system cursor and aligned the layout of account, inbox, group, library and administration pages. Sign-in now offers username help and registration explains your selected search visibility."
+    },
     {
       "zh": "登录、工作台、笔记、背单词和设置采用更轻的标题、细分隔线和更少的阴影。手机上导航分行，首页预览按需加载。Windows 启动器准备期间显示进度提示并保留日志。",
       "en": "Lighter headings, thin dividers and fewer shadows across sign-in, workspace, notes, vocabulary and settings. Mobile navigation wraps and previews load on demand. The Windows launcher shows activity and retains startup logs."

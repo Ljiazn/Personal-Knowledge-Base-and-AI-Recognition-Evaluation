@@ -57,6 +57,7 @@ footer .column { display: flex; gap: 15px; justify-content: space-between; align
 .tool-search a { display: block; padding: 7px 10px; font-size: 15px; }
 .tool-search a:is(:hover,:focus-visible) { background: var(--hover-paper); outline-offset: -2px; }
 .tool-search p { margin: 15px 0 0; }
+.tool-search .key-hint { font-size: 13px; color: var(--muted); }
 @media (max-width: 800px) {
   .masthead .column { gap: 10px; }
   .shortcuts { gap: 0; }

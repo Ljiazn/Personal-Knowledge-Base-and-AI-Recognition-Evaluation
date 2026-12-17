@@ -10,7 +10,6 @@ import './styles/research.css'
 import './styles/workspace.css'
 import './styles/workspace-pages.css'
 import './styles/motion.css'
-import './styles/cursor.css'
 import './styles/reading.css'
 
 themeStore.init()

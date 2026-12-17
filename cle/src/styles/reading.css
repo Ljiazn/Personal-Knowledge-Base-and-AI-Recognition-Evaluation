@@ -18,10 +18,16 @@
   background: transparent;
   box-shadow: none;
 }
-.workspace-header .workspace-breadcrumb { font-family: inherit; font-size: 14px; }
+.workspace-header .workspace-breadcrumb { font-family: inherit; font-size: 14px; padding-right: 0; }
+.workspace-header .workspace-breadcrumb > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .workspace-header .workspace-brand { font-size: 17px; font-weight: 500; }
 .workspace-header .workspace-brand .brand-mark { height: 26px; width: 26px; color: var(--ink-strong); }
-.workspace-header .workspace-tools { right: 0; top: 15px; gap: 14px; }
+.workspace-header .workspace-tools { position: relative; right: 0; top: 0; gap: 14px; }
+@media (min-width: 901px) {
+  .portal-app .workspace-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; }
+  .workspace-header .workspace-tools { grid-area: 1 / 2; }
+  .workspace-header .workspace-quick { grid-column: 1 / -1; }
+}
 .workspace-tools :is(.language-toggle,.motion-toggle,.workspace-directory>summary) { border: 0; background: transparent; color: var(--ink); }
 .workspace-tools .workspace-directory>summary { padding-inline: 4px; font-size: 14px; }
 .workspace-header .workspace-quick { margin-top: 12px; font-size: 14px; }
@@ -113,6 +119,43 @@
 .reading-login .login-footnote { color: var(--muted); font-size: 12px; }
 .reading-login aside img { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 2px 8px #17111c26; margin-bottom: 16px; }
 .reading-login aside a { font-size: 15px; }
+.reading-login .login-help { display: flex; gap: 10px 24px; align-items: baseline; flex-wrap: wrap; margin-top: 14px; font-size: 14px; }
+.reading-login .login-help :is(summary,a), body .recovery-page a { color: var(--green); cursor: pointer; text-decoration: none; }
+.reading-login .login-help :is(summary,a):hover, body .recovery-page a:hover { text-decoration: underline; }
+.reading-login .login-help p, .reading-login .access-note p { color: var(--ink-soft); font-size: 14px; line-height: 1.85; margin: 10px 0; }
+.reading-login .access-note { border-top: 1px solid var(--line); padding: 8px 0; }
+body .recovery-page { width: min(520px, calc(100% - 40px)); padding: 0; margin: 8vh auto; }
+body .recovery-page h1 { font-weight: 400; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+body .shared-page :is(.shared-nav,.shared-main) { max-width: 920px; }
+body .shared-page .shared-note-head h1 { font-weight: 400; line-height: 1.4; }
+
+.portal-app .app-content :is(.research-intro,.page-heading,.review-heading) :is(h1,h2) {
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 32px);
+  line-height: 1.42;
+}
+.portal-app .app-content :is(.mail-list,.mail-reader,.people-directory,.group-sidebar,.group-main,.research-card,.lab-editor,.lab-replay,.lab-history,.review-queue,.kb-sidebar,.kb-stats,.data-table-wrap,.admin-metrics>*,.role-layout>.panel) {
+  border-radius: 4px;
+  box-shadow: none;
+  min-width: 0;
+}
+.portal-app .app-content :is(.admin-section-header,.research-section-title,.lab-section-heading,.group-header,.panel-header,.mail-reader,.review-queue) :is(h2,h3) {
+  font-weight: 500;
+  line-height: 1.5;
+}
+.portal-app .app-content :is(.mail-list,.people-directory,.group-sidebar,.kb-sidebar) > .surface-watermark { opacity: .15; }
+.portal-app .app-content :is(.research-tabs,.people-tabs) { border-bottom: 1px solid var(--line); }
+.portal-app .app-content :is(.research-tabs,.people-tabs) button { border-radius: 0; box-shadow: none; }
+.portal-app .app-content :is(.research-tabs,.people-tabs) button:is(.active,[aria-selected="true"]) {
+  color: var(--green);
+  box-shadow: inset 0 -2px var(--green);
+  background: transparent;
+}
+.portal-app .app-content .data-table th { font-weight: 500; color: var(--ink-soft); background: var(--code-paper); }
+.portal-app .app-content .data-table :is(td,th) { line-height: 1.65; }
+.portal-app .app-content .data-table tbody tr:hover { background-color: var(--hover-paper); }
+.portal-app .app-content .text-link { color: var(--green); text-underline-offset: 3px; }
+.portal-app .app-content .text-link:hover { text-decoration: underline; }
 
 .guide-page .lab-row, .guide-page .lab-footer { max-width: 1180px; }
 .guide-page .lab-heading { font-weight: 400; }
@@ -134,8 +177,9 @@ body .assessment-page .assessment-header { padding-block: 13px; }
 body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-shadow: none; }
 @media (max-width: 900px) {
   .portal-app .workspace-header { width: calc(100% - 48px); }
-  .workspace-header .workspace-tools { gap: 7px; }
-  .workspace-header .workspace-breadcrumb { padding-right: 0; }
+  .workspace-header .workspace-tools { gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+  .workspace-header .workspace-directory { margin-left: auto; }
+  .workspace-header .workspace-directory-body { top: calc(100% + 4px); }
   .login-page.reading-login { grid-template-columns: minmax(0, 430px); justify-content: center; gap: 32px; }
   .reading-login aside img { display: none; }
 }
@@ -148,8 +192,8 @@ body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-sh
   .personal-settings .theme-palette-grid { gap: 10px; }
   .personal-settings .theme-palette { overflow-wrap: anywhere; }
   .portal-app .workspace-header { width: calc(100% - 36px); }
-  .workspace-header .workspace-tools { position: relative; flex-wrap: wrap; top: 0; margin-top: 10px; gap: 4px; }
-  .workspace-header .workspace-directory { margin-left: auto; }
+  .workspace-header .workspace-tools { gap: 4px; }
+  .workspace-header .workspace-search-button kbd { display: none; }
   .workspace-header .workspace-breadcrumb { margin: 0; }
   .workspace-header .workspace-quick { margin-top: 6px; }
   .portal-app .workspace-home .workspace-action-grid { gap: 10px 16px; }

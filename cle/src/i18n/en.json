@@ -1,5 +1,10 @@
 {
   "当前登录": "Signed in",
+  "忘记账号？": "Forgot your username?",
+  "可以直接用身份码或已验证的邮箱登录。若曾在这台设备记住账号，可从上方列表选择，也可以查看浏览器密码管理器中为本站保存的用户名。": "Sign in with your identity code or verified email. If you saved an account on this device, choose it above or check the username saved for this site in your browser’s password manager.",
+  "建议使用 12 位以上，并混合大小写、数字和符号。": "Use at least 12 characters, mixing uppercase and lowercase letters, numbers and symbols.",
+  "其他用户可以搜索你。注册后可在「联系人与聊天」修改。": "Other users can find you in search. You can change this later in Contacts and chat.",
+  "已关闭搜索。注册后可在「联系人与聊天」重新开启。": "You are hidden from search. You can turn this on later in Contacts and chat.",
   "记住名称": "Remember name",
   "另一个账号的用户名": "Username of the other account",
   "选择上方账号，或直接输入用户名": "Choose an account above or enter a username",

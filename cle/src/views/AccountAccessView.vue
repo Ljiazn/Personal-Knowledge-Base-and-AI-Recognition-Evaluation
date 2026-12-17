@@ -3,7 +3,7 @@ import { uiRoleName, uiText } from '@/i18n'
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
-import AppLogo from '@/components/AppLogo.vue'
+import BrandMark from '@/components/BrandMark.vue'
 import AppIcon from '@/components/AppIcon.vue'
 import RememberedAccounts from '@/components/RememberedAccounts.vue'
 import { authStore } from '@/stores/auth'
@@ -55,8 +55,8 @@ onBeforeUnmount(() => { active = false; password.value = '' })
 </script>
 
 <template>
-  <div class="login-page account-access-page">
-    <RouterLink to="/" class="login-brand"><AppLogo /></RouterLink>
+  <div class="login-page account-access-page reading-login">
+    <RouterLink to="/" class="login-brand"><BrandMark />{{ uiText('个人知识库') }}</RouterLink>
     <section class="login-panel account-access-panel">
       <div class="login-copy"><span class="login-icon"><AppIcon :name="exiting ? 'logout' : 'users'" :size="24" /></span><h1>{{ exiting ? uiText('退出当前登录') : uiText('切换账号') }}</h1><p>{{ exiting ? uiText('正在结束这个浏览器的登录会话。') : uiText('使用另一个账号，继续你的学习与研究。') }}</p></div>
       <div v-if="authStore.state.user" class="account-current"><span class="account-monogram">{{ authStore.state.user.displayName.slice(0, 1) }}</span><div><small>{{ uiText('当前登录') }}</small><strong>{{ authStore.state.user.displayName }}</strong><span>@{{ authStore.state.user.username }} · {{ uiRoleName(authStore.state.user.roleName, authStore.state.user.roleCode) }}</span></div><button v-if="!exiting && !currentRemembered" type="button" class="account-remember-current" :disabled="busy" @click="rememberCurrent">{{ uiText('记住名称') }}</button></div>
@@ -74,6 +74,6 @@ onBeforeUnmount(() => { active = false; password.value = '' })
       <template v-else><p v-if="error" class="form-error" role="alert">{{ uiText(error) }}</p><button v-if="error" class="button button--dark button--full" :disabled="busy" @click="logout">{{ uiText('重试退出') }}</button><p v-else role="status">{{ uiText('正在安全退出…') }}</p></template>
       <RouterLink v-if="!busy" class="account-return" to="/app/settings">{{ uiText('返回当前账号') }}</RouterLink>
     </section>
-    <aside class="login-aside research-login-note"><p class="research-eyebrow">YOUR ACCOUNT</p><h2>{{ uiText('同一平台，') }}<br />{{ uiText('独立的个人空间。') }}</h2><p>{{ uiText('每个账号有自己的笔记、消息和设置。') }}<br />{{ uiText('切换后，只能访问新账号有权限的内容。') }}</p><RouterLink to="/app/settings?section=security">{{ uiText('管理登录设备 →') }}</RouterLink></aside>
+    <aside class="access-note"><p>{{ uiText('每个账号有自己的笔记、消息和设置。') }}{{ uiText('切换后，只能访问新账号有权限的内容。') }}</p><RouterLink to="/app/settings?section=security">{{ uiText('管理登录设备 →') }}</RouterLink></aside>
   </div>
 </template>
