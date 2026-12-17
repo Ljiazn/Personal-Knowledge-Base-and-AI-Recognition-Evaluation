@@ -5,11 +5,11 @@
 <h1 align="center">个人知识库与 AI 识别评测</h1>
 <p align="center">笔记、词汇、代码与个人 AI，在一个地方。</p>
 <p align="center">
-  <a href="https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.15/0.15.exe"><strong>下载 0.15.exe</strong></a>
+  <a href="https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.15/0.15.exe"><strong>下载 0.15.exe</strong></a>
   &nbsp; · &nbsp; <a href="docs/TEST_RELEASE_0.15.md">安装指南</a>
   &nbsp; · &nbsp; <a href="docs/README.md">使用文档</a>
   &nbsp; · &nbsp; <a href="CHANGELOG.md">更新日志</a>
-  &nbsp; · &nbsp; <a href="https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/issues">问题反馈</a>
+  &nbsp; · &nbsp; <a href="https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/issues">问题反馈</a>
 </p>
 
 ## 下载与启动
@@ -20,8 +20,8 @@
 
 | 下载方式 | 怎么用 |
 | --- | --- |
-| [**0.15.exe**](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.15/0.15.exe) | 双击启动，首次自动下载并校验程序文件 |
-| [Windows 压缩包](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.15/PKB-AI-0.15-Windows-x64.zip) | 完整解压，运行其中的 **0.15.exe** |
+| [**0.15.exe**](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.15/0.15.exe) | 双击启动，首次自动下载并校验程序文件 |
+| [Windows 压缩包](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.15/PKB-AI-0.15-Windows-x64.zip) | 完整解压，运行其中的 **0.15.exe** |
 
 需要 **Windows 10 / 11 x64** 和已启动的 **Docker Desktop（Linux 容器）**。首次需要联网下载镜像；以后复用已有服务和数据，不需要另装 Java、Node.js 或 Python。
 
@@ -29,7 +29,7 @@
 2. 在启动窗口点击「打开安装目录」，从 `.env` 的 `BOOTSTRAP_ADMIN_PASSWORD` 取得初始密码，用 `admin` 登录。
 3. 进入「我的笔记」或「背单词」开始使用。普通笔记、背单词和代码可视化不需要 AI 密钥。
 
-已安装用户重新下载并运行新版启动器即可更新。[安装、停止与故障处理](docs/TEST_RELEASE_0.15.md) · [版本说明与校验文件](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.15)
+已安装用户重新下载并运行新版启动器即可更新。[安装、停止与故障处理](docs/TEST_RELEASE_0.15.md) · [版本说明与校验文件](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.15)
 
 Linux、macOS 或需要修改代码，请按 [源码安装与更新](docs/SOURCE_INSTALL.md) 操作。网站可运行在自己的电脑或服务器上；本机安装之间不会自动同步账号和资料。
 
@@ -65,6 +65,6 @@ Linux、macOS 或需要修改代码，请按 [源码安装与更新](docs/SOURCE
 
 前端使用 Vue，后端使用 Spring Boot，数据存储使用 MySQL 与 MinIO。开发环境、源码结构和检查命令见 [开发指南](docs/DEVELOPMENT.md)。
 
-项目处于公开测试阶段。[验证记录](docs/VALIDATION.md) 列出了已检查的范围与限制。遇到问题可 [提交 Issue](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/issues)，写明版本和操作步骤即可。
+项目处于公开测试阶段。[验证记录](docs/VALIDATION.md) 列出了已检查的范围与限制。遇到问题可 [提交 Issue](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/issues)，写明版本和操作步骤即可。
 
 [MIT License](LICENSE) · [依赖许可](THIRD_PARTY_NOTICES.md) · [安全说明](docs/SECURITY.md)

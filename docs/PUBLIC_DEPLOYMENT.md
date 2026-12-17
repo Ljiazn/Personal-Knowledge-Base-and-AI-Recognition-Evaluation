@@ -34,7 +34,7 @@
 在云服务器终端执行：
 
 ```sh
-git clone https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation.git
+git clone https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation.git
 cd Personal-Knowledge-Base-and-AI-Recognition-Evaluation
 sh deploy.sh
 ```

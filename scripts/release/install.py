@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = 'sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation'
+REPO = 'Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation'
 COMPONENTS = ('backend', 'frontend', 'training', 'minio', 'code-lab')
 SECRET_KEYS = ('BOOTSTRAP_ADMIN_PASSWORD','MYSQL_PASSWORD','MYSQL_ROOT_PASSWORD','MINIO_ROOT_PASSWORD','JWT_SECRET','CREDENTIAL_MASTER_KEY','TRAINING_SERVICE_TOKEN','CODE_LAB_SERVICE_TOKEN')
 

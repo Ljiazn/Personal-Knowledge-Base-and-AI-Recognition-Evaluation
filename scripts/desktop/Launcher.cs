@@ -18,7 +18,7 @@ class Launcher : Form {
     const string Version = "__VERSION__";
     const string RuntimeHash = "__RUNTIME_SHA256__";
     const string RuntimeFile = "__RUNTIME_FILE__";
-    const string BaseUrl = "https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v__VERSION__/";
+    const string BaseUrl = "https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v__VERSION__/";
     readonly Label status = new Label();
     readonly TextBox log = new TextBox();
     readonly Button start = new Button();

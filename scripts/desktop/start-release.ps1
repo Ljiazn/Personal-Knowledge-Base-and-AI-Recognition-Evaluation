@@ -55,7 +55,7 @@ try {
         if($drive.AvailableFreeSpace -lt 8GB) { throw '安装磁盘至少需要 8 GB 可用空间。' }
         if(-not(Test-Path -LiteralPath $cache) -or (Get-FileHash -LiteralPath $cache -Algorithm SHA256).Hash.ToLowerInvariant() -ne $image.sha256) {
             Write-Host ('首次准备：下载 '+$image.name+'；完成后日常启动不再下载。')
-            $url='https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v'+$version+'/'+$image.file
+            $url='https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v'+$version+'/'+$image.file
             # curl supports resumable large downloads; checksum is mandatory before loading.
             & curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 3600 --continue-at - --output ($cache+'.partial') $url
             if($LASTEXITCODE -ne 0) { throw ('下载未完成：'+$image.name+'。可重试继续下载。') }

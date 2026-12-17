@@ -19,7 +19,7 @@ const groups = [
   { key: 'notes', zh: '使用与更新说明', en: 'Update notes' },
 ] as const
 const status = (value: string) => value === 'published' ? words('已发布', 'Published') : value === 'ready' ? words('待发布 · 已定版', 'Ready for release') : words('待发布', 'Not yet published')
-const releaseUrl = (version: string) => `https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v${version}`
+const releaseUrl = (version: string) => `https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v${version}`
 </script>
 <template>
   <section class="release-history" :aria-label="words('版本与更新', 'Version history')">

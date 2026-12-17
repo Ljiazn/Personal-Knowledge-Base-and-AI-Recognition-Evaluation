@@ -6,13 +6,13 @@
 
 ## 下载项目
 
-**直接下载：** [下载 ZIP](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/archive/refs/heads/main.zip)，完整解压到固定目录，例如 `D:\KnowledgeAI`。确认目录里有 `compose.yaml`、`deploy.ps1` 和 `cle` 文件夹。
+**直接下载：** [下载 ZIP](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/archive/refs/heads/main.zip)，完整解压到固定目录，例如 `D:\KnowledgeAI`。确认目录里有 `compose.yaml`、`deploy.ps1` 和 `cle` 文件夹。
 
 <details>
 <summary>使用 Git 下载</summary>
 
 ```sh
-git clone --depth 1 https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation.git
+git clone --depth 1 https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation.git
 cd Personal-Knowledge-Base-and-AI-Recognition-Evaluation
 ```
 
@@ -119,7 +119,7 @@ sh deploy.sh --build
 在原项目目录更新一次远程地址即可，本地文件夹不必改名：
 
 ```sh
-git remote set-url origin https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation.git
+git remote set-url origin https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation.git
 ```
 
 </details>

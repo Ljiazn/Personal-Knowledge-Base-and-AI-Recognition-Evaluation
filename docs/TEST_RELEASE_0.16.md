@@ -15,4 +15,4 @@
 
 需要 Windows 10 或 11 x64 和 Docker Desktop 的 Linux 容器环境。先[备份数据](COMPOSE_BACKUP.md)，关闭旧启动器。请保留原安装数据和配置。
 
-从 [v0.16 发布页](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.16) 下载 `0.16.exe`，或完整解压 Windows 压缩包再运行其中的启动器。首次启动需要联网下载并校验配套文件。停止服务与常见问题见[桌面安装说明](TEST_RELEASE_0.11.md)。
+从 [v0.16 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.16) 下载 `0.16.exe`，或完整解压 Windows 压缩包再运行其中的启动器。首次启动需要联网下载并校验配套文件。停止服务与常见问题见[桌面安装说明](TEST_RELEASE_0.11.md)。
