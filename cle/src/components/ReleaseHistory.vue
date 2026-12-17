@@ -1,7 +1,16 @@
 <script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { uiLanguage } from '@/i18n'
 import ledger from '@/data/releases.json'
 const text = (value: { zh: string; en: string }) => value[uiLanguage.value]
+const requested = ref(0)
+function readAnchor() {
+  const index = ledger.releases.findIndex(entry => window.location.hash === '#v' + entry.version)
+  requested.value = index < 0 ? 0 : index
+}
+readAnchor()
+onMounted(() => window.addEventListener('hashchange', readAnchor))
+onBeforeUnmount(() => window.removeEventListener('hashchange', readAnchor))
 const words = (zh: string, en: string) => uiLanguage.value === 'en' ? en : zh
 const groups = [
   { key: 'added', zh: '新增', en: 'Added' },
@@ -19,9 +28,9 @@ const releaseUrl = (version: string) => `https://github.com/sunlight1106/Persona
       <div class="release-current"><small>{{ words('当前界面版本', 'Current interface version') }}</small><strong>v{{ ledger.current }}</strong><span>{{ status(ledger.releases[0]!.status) }}</span></div>
     </header>
     <div class="release-timeline">
-      <article v-for="(release, index) in ledger.releases" :key="release.version" class="release-entry">
+      <article v-for="(release, index) in ledger.releases" :id="'v' + release.version" :key="release.version" class="release-entry">
         <div class="release-meta"><span class="release-version">v{{ release.version }}</span><span class="release-status">{{ status(release.status) }}</span><time v-if="release.date" :datetime="release.date">{{ release.date }}</time></div>
-        <details :open="index === 0">
+        <details :open="index === requested">
           <summary><span>{{ text(release.title) }}</span><span class="release-expand" aria-hidden="true">+</span></summary>
           <div class="release-body">
             <template v-for="group in groups" :key="group.key"><section v-if="release[group.key].length"><h3>{{ words(group.zh, group.en) }}</h3><ul><li v-for="item in release[group.key]" :key="item.zh">{{ text(item) }}</li></ul></section></template>

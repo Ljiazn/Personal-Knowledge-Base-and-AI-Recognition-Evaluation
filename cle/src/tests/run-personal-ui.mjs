@@ -34,6 +34,7 @@ const output = path.join(tempDir, 'bundle.mjs')
 try {
 await build({
   entryPoints:[path.join(here,suite)], outfile:output, bundle:true, format:'esm', platform:'browser',
+  loader:{'.jpg':'file'},
   alias:{'@':path.join(root,'src')}, define:{'import.meta.env':'{}','__VUE_OPTIONS_API__':'true','__VUE_PROD_DEVTOOLS__':'false','__VUE_PROD_HYDRATION_MISMATCH_DETAILS__':'false'},
   plugins:[{name:'vue-sfc-test',setup(api){api.onLoad({filter:/\.vue$/},async ({path:filename})=>{
     const text=await fs.readFile(filename,'utf8');const {descriptor}=parse(text,{filename})

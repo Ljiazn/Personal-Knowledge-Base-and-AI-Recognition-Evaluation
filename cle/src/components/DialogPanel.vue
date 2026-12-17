@@ -25,7 +25,9 @@ onMounted(async () => {
   window.addEventListener('resize', scheduleFit); window.visualViewport?.addEventListener('resize', scheduleFit)
   observer = new MutationObserver(scheduleFit); observer.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] })
   if (typeof ResizeObserver !== 'undefined') { resizeObserver = new ResizeObserver(scheduleFit); resizeObserver.observe(document.documentElement) }
-  await nextTick(); dialog.value?.querySelector<HTMLElement>('[autofocus], input:not(:disabled), textarea:not(:disabled), button:not(:disabled)')?.focus()
+  await nextTick()
+  const initial = dialog.value?.querySelector<HTMLElement>('[autofocus]:not(:disabled)')
+  ;(initial ?? dialog.value?.querySelector<HTMLElement>('input:not(:disabled), textarea:not(:disabled), button:not(:disabled)'))?.focus()
 })
 onBeforeUnmount(() => { observer?.disconnect(); resizeObserver?.disconnect(); window.cancelAnimationFrame(frame); window.removeEventListener('resize', scheduleFit); window.visualViewport?.removeEventListener('resize', scheduleFit); dialog.value?.close?.(); document.body.style.overflow = overflow; if (opener?.isConnected) opener.focus() })
 </script>

@@ -3,34 +3,38 @@
   "releases": [
     {
       "version": "0.16",
-      "status": "draft",
-      "date": "",
+      "status": "ready",
+      "date": "2026-12-17",
       "title": {
-        "zh": "学习工作台与启动界面焕新",
-        "en": "A refreshed workspace and launch experience"
+        "zh": "新版首页、素笺主题与工作台排版",
+        "en": "A new home page, Writing paper theme and workspace layout"
       },
       "added": [
         {
-          "zh": "首页新增笔记、每日词汇、代码实验、识别实验四个快捷入口。可按关键词筛选下方功能，按 Esc 清空。",
-          "en": "Open notes, vocabulary, the code lab or image recognition from the home page. Filter tools by keyword and clear with Escape."
+          "zh": "首页用图文和列表介绍笔记、背单词、代码可视化与识别实验。顶部保留常用入口，最近更新可直接展开对应版本的说明。",
+          "en": "The new home page introduces notes, vocabulary, code and image tools. Top shortcuts open familiar tools and recent updates link to the relevant release."
+        },
+        {
+          "zh": "按 Ctrl K 或点击放大镜，用中文或英文查找功能。按回车打开首项，按 Esc 清空搜索。点击「试用工作台」可查看交互示例。",
+          "en": "Press Ctrl K or use the search icon to find tools in Chinese or English. Enter opens the first match and Escape clears the query. Open the workspace preview for an interactive example."
         }
       ],
       "improved": [
         {
-          "zh": "新增轻量翻页开屏，调整手机布局与工作台配色。Windows 启动器在准备期间显示活动条，保留启动日志。",
-          "en": "A brief page-opening animation, responsive layout and updated workspace colors. The Windows launcher now shows activity while preparing and keeps the startup log."
+          "zh": "登录、工作台、笔记、背单词和设置采用更轻的标题、细分隔线和更少的阴影。手机上导航分行，首页预览按需加载。Windows 启动器准备期间显示进度提示并保留日志。",
+          "en": "Lighter headings, thin dividers and fewer shadows across sign-in, workspace, notes, vocabulary and settings. Mobile navigation wraps and previews load on demand. The Windows launcher shows activity and retains startup logs."
         }
       ],
       "fixed": [
         {
-          "zh": "更新 DOMPurify 至 3.5.0，修复旧版模板内容净化问题。",
-          "en": "Upgrade DOMPurify to 3.5.0 to address template sanitization issues."
+          "zh": "更新 DOMPurify 至 3.5.0，修复旧版模板内容净化问题。将开发工具 Vite 更新至 6.4.6，解决依赖检查报告的问题。",
+          "en": "Updated DOMPurify to 3.5.0 to address template sanitization issues and Vite to 6.4.6 to resolve a dependency audit finding."
         }
       ],
       "notes": [
         {
-          "zh": "新账号默认雾蓝。原有账号保留配色，可在外观设置中切换。开屏尊重减少动态效果和暂停动画设置。",
-          "en": "New accounts default to blue. Existing appearance preferences are preserved. The splash respects reduced motion and paused animation settings."
+          "zh": "未设置配色时默认使用白底紫红链接的「素笺」。已保存的配色继续生效，可在「个人设置 → 外观」切换。深色模式、动态开关和中英文切换仍可使用。",
+          "en": "Writing paper is the default, with magenta links on white. Saved colors remain in place. Switch palettes in Settings → Appearance. Dark mode, motion and language controls remain available."
         }
       ]
     },

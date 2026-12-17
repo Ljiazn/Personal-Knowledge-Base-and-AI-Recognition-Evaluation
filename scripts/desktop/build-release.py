@@ -64,7 +64,7 @@ def build(skip_images=False, revision=1):
     # Include only Git-tracked sources: staging new files makes this packaging boundary explicit.
     files=command('git','ls-files','-z').split('\0')
     runtime=OUT/('runtime-'+version+'.zip')
-    notes=entry_markdown(entry)+'\n'
+    notes=entry_markdown(entry).replace('待发布 · 已定版', '测试版', 1)+'\n'
     (OUT/'RELEASE-NOTES.md').write_text(notes,encoding='utf8')
     with zipfile.ZipFile(runtime,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for name in sorted(filter(None,files)):

@@ -3,7 +3,8 @@ import { uiText } from '@/i18n'
 
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import AppLogo from '@/components/AppLogo.vue'
+import BrandMark from '@/components/BrandMark.vue'
+import studyPhoto from '@/assets/seaside-study.jpg'
 import AppIcon from '@/components/AppIcon.vue'
 import RememberedAccounts from '@/components/RememberedAccounts.vue'
 import { rememberedAccounts } from '@/stores/rememberedAccounts'
@@ -45,8 +46,8 @@ async function submit() {
 </script>
 
 <template>
-  <div class="login-page">
-    <RouterLink to="/" class="login-brand"><AppLogo /></RouterLink>
+  <div class="login-page reading-login">
+    <RouterLink to="/" class="login-brand"><BrandMark />{{ uiText('个人知识库') }}</RouterLink>
     <section class="login-panel">
       <div class="login-copy">
         <span class="login-icon"><AppIcon name="spark" :size="24" /></span>
@@ -77,6 +78,6 @@ async function submit() {
       <p class="login-register-link"><RouterLink to="/forgot-password">{{ uiText('忘记密码？') }}</RouterLink></p><p class="login-register-link">{{ uiText('还没有账号？') }}<RouterLink to="/register">{{ uiText('创建账号') }}</RouterLink></p>
       <p class="login-footnote">{{ uiText('初始账号由部署环境变量设置。首次登录后请修改默认密码。') }}</p>
     </section>
-    <aside class="login-aside research-login-note"><p class="research-eyebrow">KNOWLEDGE / AI EVALUATION</p><h2>{{ uiText('让每次探索，') }}<br>{{ uiText('都有清晰的记录。') }}</h2><p>{{ uiText('连接模型，整理知识，对照实验结果。') }}<br>{{ uiText('从这里继续你的研究。') }}</p><ol><li>{{ uiText('01 / 准备输入') }}</li><li>{{ uiText('02 / 运行实验') }}</li><li>{{ uiText('03 / 记录发现') }}</li></ol><RouterLink to="/docs">{{ uiText('查看使用文档 →') }}</RouterLink></aside>
+    <aside><img :src="studyPhoto" width="1086" height="1448" alt="" /><RouterLink to="/docs">{{ uiText('查看使用文档 →') }}</RouterLink></aside>
   </div>
 </template>

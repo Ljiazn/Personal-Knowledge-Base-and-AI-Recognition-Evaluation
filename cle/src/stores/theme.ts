@@ -2,15 +2,16 @@ import { reactive } from 'vue'
 
 export type Theme = 'light' | 'dark'
 export type ThemePreference = Theme | 'system'
-export type Accent = 'rose' | 'sage' | 'blue' | 'violet'
+export type Accent = 'paper' | 'rose' | 'sage' | 'blue' | 'violet'
 export type Density = 'comfortable' | 'compact'
 export const themePalettes: ReadonlyArray<{ id: Accent; label: string; description: string }> = [
+  { id: 'paper', label: '素笺', description: '白纸 · 紫红' },
   { id: 'sage', label: '鼠尾草', description: '暖纸 · 草木绿' },
   { id: 'rose', label: '玫瑰', description: '柔白 · 灰玫瑰' },
   { id: 'blue', label: '雾蓝', description: '冷纸 · 湖蓝' },
   { id: 'violet', label: '鸢尾', description: '淡灰 · 烟紫' },
 ]
-const defaultAccent: Accent = 'blue'
+const defaultAccent: Accent = 'paper'
 const state = reactive<{ theme: Theme; preference: ThemePreference; accent: Accent; density: Density }>({ theme: 'light', preference: 'system', accent: defaultAccent, density: 'comfortable' })
 let scope = 'guest'
 let listening = false

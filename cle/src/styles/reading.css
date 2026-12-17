@@ -1,0 +1,152 @@
+/* A narrow page for reading, with more room for editing and comparing data. */
+:root {
+  --radius: 5px;
+  --radius-lg: 7px;
+  --radius-sm: 4px;
+  --surface-sheen: var(--paper);
+  --shadow-soft: none;
+  --shadow-raised: 0 4px 20px #17111c14;
+}
+:root[data-accent] { --surface-sheen: var(--paper); }
+.portal-app .workspace-header {
+  margin-top: 0;
+  width: min(1200px, calc(100% - 80px));
+  padding: 16px 0 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace-header .workspace-breadcrumb { font-family: inherit; font-size: 14px; }
+.workspace-header .workspace-brand { font-size: 17px; font-weight: 500; }
+.workspace-header .workspace-brand .brand-mark { height: 26px; width: 26px; color: var(--ink-strong); }
+.workspace-header .workspace-tools { right: 0; top: 15px; gap: 14px; }
+.workspace-tools :is(.language-toggle,.motion-toggle,.workspace-directory>summary) { border: 0; background: transparent; color: var(--ink); }
+.workspace-tools .workspace-directory>summary { padding-inline: 4px; font-size: 14px; }
+.workspace-header .workspace-quick { margin-top: 12px; font-size: 14px; }
+.workspace-header .workspace-quick .quick-link { border-radius: 0; }
+.workspace-header .workspace-quick .quick-link.is-current { background: transparent; border-color: transparent; border-bottom-color: var(--green); }
+.portal-app .app-content:not(.app-content--reader) { max-width: 1280px; }
+.portal-app .app-content>.workspace-page-waves { opacity: .13; height: 170px; }
+.portal-app .app-content .page-intro { padding-bottom: 17px; margin-bottom: 0; }
+.portal-app .app-content .page-intro h2 { font-size: clamp(26px, 3vw, 32px); font-weight: 400; letter-spacing: -.015em; }
+.portal-app .app-content .page-intro p:last-child { font-size: 14px; line-height: 1.8; }
+.portal-app .page-intro .page-kicker::before { display: none; }
+.portal-app .page-kicker { letter-spacing: .06em; color: var(--muted); }
+.portal-app .app-content :is(.panel,.learning-panel,.learning-sidebar,.learning-list,.code-workbench,.mail-detail,.settings-card,.settings-navigation,.role-card,.download-card,.metric-card,.billing-card,.filter-bar,.kb-card,.vocab-study-card,.vocab-book-summary) {
+  border-radius: 5px;
+  box-shadow: none;
+}
+.portal-app .app-content :is(.field-input,.field-textarea,.button), .login-page :is(.button,.field-input) { border-radius: 4px; }
+.portal-app .app-content :is(.learning-sidebar,.settings-navigation) { background: var(--code-paper); border: 0; }
+.portal-app .learning-list { padding-top: 12px; border: 0; }
+.portal-app .learning-note-row h3 { color: var(--green); font-weight: 400; }
+.portal-app .learning-note-row p { font-size: 14px; line-height: 1.85; }
+.portal-app .personal-settings .settings-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.portal-app .personal-settings .settings-card header :is(h2,h3) { font-weight: 500; }
+.portal-app .vocabulary-page .vocab-tabs { padding: 0; background: none; border: 0; border-radius: 0; }
+.portal-app .vocabulary-page .vocab-tabs button { font-size: 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+.portal-app .vocabulary-page .vocab-tabs button.active { background: transparent; border-color: var(--green); box-shadow: none; }
+.portal-app .vocabulary-page .vocab-study-layout :is(.vocab-study-card,.vocab-book-summary) { border-radius: 5px; box-shadow: none; }
+.portal-app .vocabulary-page .vocab-book-summary { background: var(--code-paper); border-color: transparent; }
+.portal-app .vocabulary-page .vocab-welcome h3 { font-size: 26px; font-weight: 400; }
+.portal-app .vocabulary-page .vocab-welcome-waves { opacity: .2; }
+
+.portal-app .workspace-home { max-width: 1050px; margin-inline: auto; }
+.portal-app .workspace-home .workspace-welcome { padding: 4px 0 16px; background: none; border-radius: 0; border-bottom: 1px solid var(--line); }
+.portal-app .workspace-home .workspace-welcome h1 { font-weight: 400; }
+.workspace-home .workspace-welcome>.ambient-waves { opacity: .18; }
+.workspace-home .workspace-welcome .page-kicker, .workspace-home .workspace-section-head .page-kicker { display: none; }
+.portal-app .workspace-home .workspace-action-grid { gap: 14px 22px; }
+.portal-app .workspace-home .workspace-action-grid>a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 6px 0 14px;
+  border-radius: 0;
+  gap: 6px 10px;
+  box-shadow: none;
+}
+.portal-app .workspace-home .workspace-action-grid .workspace-action-top>svg {
+  padding: 0; background: none; color: var(--ink); width: 18px; height: 18px;
+}
+.portal-app .workspace-home .workspace-action-grid strong { color: var(--green); font-weight: 500; }
+.workspace-home .workspace-action-grid>a:hover strong { text-decoration: underline; }
+.workspace-home .workspace-action-grid>a>span:last-child { grid-column: 1 / -1; }
+.workspace-home .workspace-action-grid>a>span:last-child svg { display: none; }
+.workspace-home .workspace-note-list>a { padding: 15px 4px; }
+.workspace-home .workspace-note-list strong { color: var(--green); font-size: 16px; font-weight: 400; }
+.workspace-home .workspace-note-icon { background: none; border: none; width: 25px; }
+.workspace-home .workspace-learning { border-radius: 5px; box-shadow: none; background: var(--paper); }
+.workspace-home .workspace-learning .surface-watermark { opacity: .18; }
+.workspace-home .workspace-section-head h2, .workspace-home .workspace-learning h2 { font-size: 23px; font-weight: 400; }
+
+.login-page.reading-login {
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 300px);
+  align-content: start;
+  align-items: start;
+  justify-content: space-between;
+  gap: 46px;
+  width: min(920px, calc(100% - 56px));
+  margin: auto;
+  padding-bottom: 48px;
+}
+.reading-login .login-brand {
+  grid-column: 1/-1; display: flex; align-items: center; gap: 10px; position: static;
+  border-bottom: 1px solid var(--line); min-height: 58px; color: var(--ink); text-decoration: none; font-size: 16px;
+}
+.reading-login .login-brand .brand-mark { width: 26px; height: 26px; color: var(--ink); }
+.reading-login .login-panel { padding: 0; margin: 0; width: 100%; }
+.reading-login :is(.login-copy,.login-footnote,.login-register-link) { text-align: left; }
+.reading-login .login-copy h1 { font-size: 34px; font-weight: 400; }
+.reading-login .login-copy p { margin-bottom: 24px; color: var(--ink-soft); }
+.reading-login .login-register-link { margin-top: 12px; }
+.reading-login .login-register-link a, .reading-login aside a { color: var(--green); text-decoration: none; }
+.reading-login .login-register-link a:hover, .reading-login aside a:hover { text-decoration: underline; }
+.reading-login .login-footnote { color: var(--muted); font-size: 12px; }
+.reading-login aside img { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 2px 8px #17111c26; margin-bottom: 16px; }
+.reading-login aside a { font-size: 15px; }
+
+.guide-page .lab-row, .guide-page .lab-footer { max-width: 1180px; }
+.guide-page .lab-heading { font-weight: 400; }
+.guide-page .lab-detail { background: var(--paper); }
+.guide-page .lab-detail :is(.code-listing,pre) { background: var(--code-paper); }
+.guide-page .lab-detail a:not(.code-symbol,.code-line-number), .guide-page .lab-prose a:not(.heading-anchor) { text-decoration: none; }
+.guide-page :is(.lab-detail,.lab-prose) a:hover { text-decoration: underline; }
+body .updates-page { max-width: 984px; }
+body .updates-page .updates-nav { min-height: 60px; margin-bottom: 32px; }
+body .release-history .release-current { border-radius: 4px; background: none; }
+body .release-history .release-entry { padding-block: 24px; }
+body .release-history .release-entry summary { color: var(--green); font-weight: 400; }
+body .release-history .release-intro h2 { font-weight: 400; font-size: 32px; }
+body .provider-catalog .provider-card { border-radius: 5px; box-shadow: none; }
+body .provider-catalog .provider-intro, body .assessment-page .assessment-intro { padding-block: 40px 28px; }
+body .provider-catalog .provider-intro h2, body .assessment-page .assessment-intro h1 { font-size: clamp(30px, 4vw, 38px); font-weight: 400; }
+body .provider-catalog .provider-intro>.ambient-waves, body .assessment-page .assessment-intro>.ambient-waves { opacity: .16; }
+body .assessment-page .assessment-header { padding-block: 13px; }
+body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-shadow: none; }
+@media (max-width: 900px) {
+  .portal-app .workspace-header { width: calc(100% - 48px); }
+  .workspace-header .workspace-tools { gap: 7px; }
+  .workspace-header .workspace-breadcrumb { padding-right: 0; }
+  .login-page.reading-login { grid-template-columns: minmax(0, 430px); justify-content: center; gap: 32px; }
+  .reading-login aside img { display: none; }
+}
+@media (max-width: 760px) {
+  .portal-app .workspace-header { width: calc(100% - 36px); }
+  .workspace-header .workspace-tools { position: relative; flex-wrap: wrap; top: 0; margin-top: 10px; }
+  .workspace-header .workspace-directory { margin-left: auto; }
+  .workspace-header .workspace-breadcrumb { margin: 0; }
+  .workspace-header .workspace-quick { margin-top: 6px; }
+  .portal-app .workspace-home .workspace-action-grid { gap: 10px 16px; }
+  .portal-app .workspace-home .workspace-action-grid>a { padding-bottom: 6px; }
+  .portal-app .workspace-home .workspace-welcome { padding-top: 0; }
+  .portal-app .vocabulary-page .vocab-tabs button { padding-inline: 12px; }
+  .portal-app .learning-list { padding-inline: 0; }
+  .login-page.reading-login { width: calc(100% - 40px); }
+}
