@@ -61,7 +61,8 @@
 .portal-app .vocabulary-page .vocab-welcome h3 { font-size: 26px; font-weight: 400; }
 .portal-app .vocabulary-page .vocab-welcome-waves { opacity: .2; }
 
-.portal-app .workspace-home { max-width: 1050px; margin-inline: auto; }
+.portal-app .workspace-home { max-width: 1050px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+.workspace-header .workspace-tools .notification-list { border-radius: 5px; max-height: min(440px, 60dvh); }
 .portal-app .workspace-home .workspace-welcome { padding: 4px 0 16px; background: none; border-radius: 0; border-bottom: 1px solid var(--line); }
 .portal-app .workspace-home .workspace-welcome h1 { font-weight: 400; }
 .workspace-home .workspace-welcome>.ambient-waves { opacity: .18; }
@@ -92,6 +93,30 @@
 .workspace-home .workspace-learning { border-radius: 5px; box-shadow: none; background: var(--paper); }
 .workspace-home .workspace-learning .surface-watermark { opacity: .18; }
 .workspace-home .workspace-section-head h2, .workspace-home .workspace-learning h2 { font-size: 23px; font-weight: 400; }
+.workspace-intro { display: grid; gap: 22px; min-width: 0; }
+.workspace-intro .desk-photo { display: none; }
+@media (min-width: 901px) {
+  .portal-app .workspace-home { max-width: 926px; font: 300 16px/1.5 Roboto, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .portal-app .workspace-intro { grid-template-columns: minmax(0, 1fr) 30%; align-content: start; gap: 0 24px; }
+  .portal-app .workspace-intro .desk-photo { display: block; grid-area: 1 / 2 / 3; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 2px 7px #161c2733; }
+  .portal-app .workspace-home .workspace-welcome { display: block; padding: 0; border: 0; align-self: start; overflow-wrap: anywhere; }
+  .portal-app .workspace-home .workspace-welcome :is(.ambient-waves,.page-kicker) { display: none; }
+  .portal-app .workspace-home .workspace-welcome h1 { font: 300 40px/1.2 Roboto, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0 0 8px; color: var(--ink-strong); }
+  .portal-app .workspace-home .workspace-welcome h1 span { color: inherit; }
+  .portal-app .workspace-home .workspace-welcome p:last-child { font-size: 16px; margin: 12px 0; }
+  .portal-app .workspace-home .workspace-welcome .button { color: var(--green); min-height: 30px; background: none; border: 0; padding: 0; box-shadow: none; }
+  .portal-app .workspace-home .workspace-action-grid { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; counter-reset: action; }
+  .portal-app .workspace-home .workspace-action-grid>a { display: flex; flex-flow: row wrap; justify-content: flex-start; align-items: baseline; gap: 4px 12px; padding-block: 6px; }
+  .portal-app .workspace-home .workspace-action-top { display: none; }
+  .portal-app .workspace-home .workspace-action-grid>a::before { counter-increment: action; content: counter(action) "."; width: 22px; text-align: right; color: var(--ink); }
+  .portal-app .workspace-home .workspace-action-grid>a :is(strong,span:last-child) { font-size: 16px; font-weight: 300; line-height: 24px; }
+  .portal-app .workspace-home .workspace-action-grid>a>span:last-child { color: var(--ink); }
+  .portal-app .workspace-home :is(.getting-started,.today-learning,.assessment-entry,.workspace-learning) { border: 0; border-top: 1px solid var(--line); background: transparent; border-radius: 0; padding-inline: 0; box-shadow: none; }
+  .portal-app .workspace-home :is(.getting-started,.assessment-entry,.workspace-learning) .surface-watermark { opacity: .09; }
+  .portal-app .workspace-home .workspace-section-head h2 { font-size: 30px; font-weight: 300; }
+  .portal-app .workspace-header .workspace-quick a.router-link-active { font-weight: 500; border-color: transparent; background: none; box-shadow: none; color: var(--green); }
+  .portal-app .workspace-header .workspace-quick a:hover { background: none; color: var(--green); text-decoration: underline; }
+}
 
 .login-page.reading-login {
   display: grid;
@@ -178,6 +203,15 @@ body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-sh
 @media (max-width: 900px) {
   .portal-app .workspace-header { width: calc(100% - 48px); }
   .workspace-header .workspace-tools { gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+  .workspace-header .workspace-tools .notification-menu { position: static; }
+  .workspace-header .workspace-tools .notification-list {
+    left: 0;
+    right: auto;
+    top: calc(100% + 4px);
+    width: min(340px, 100%);
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
   .workspace-header .workspace-directory { margin-left: auto; }
   .workspace-header .workspace-directory-body { top: calc(100% + 4px); }
   .login-page.reading-login { grid-template-columns: minmax(0, 430px); justify-content: center; gap: 32px; }
@@ -199,6 +233,9 @@ body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-sh
   .portal-app .workspace-home .workspace-action-grid { gap: 10px 16px; }
   .portal-app .workspace-home .workspace-action-grid>a { padding-bottom: 6px; }
   .portal-app .workspace-home .workspace-welcome { padding-top: 0; }
+  .portal-app .workspace-home .workspace-home-columns { grid-template-columns: minmax(0, 1fr); }
+  .portal-app .workspace-home :is(.workspace-section-head,.workspace-library-link,.workspace-home-footer) { flex-wrap: wrap; gap: 10px; }
+  .portal-app .workspace-home > * { min-width: 0; overflow-wrap: anywhere; }
   .portal-app .vocabulary-page .vocab-tabs button { padding-inline: 12px; }
   .portal-app .learning-list { padding-inline: 0; }
   .login-page.reading-login { width: calc(100% - 40px); }

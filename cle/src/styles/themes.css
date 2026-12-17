@@ -108,9 +108,9 @@
 
 :root[data-accent=paper], .theme-preview[data-palette=paper] {
   --canvas:#fff; --paper:#fff; --code-paper:#f7f7f8;
-  --ink:#29282c; --ink-strong:#141316; --ink-soft:#47464b; --muted:#68656d;
+  --ink:#121212; --ink-strong:#000; --ink-soft:#343434; --muted:#626262;
   --line:#e3e2e5; --line-soft:#eeedf0;
-  --green:#a41480; --green-soft:#faedf7; --hover-paper:#fcf5fa;
+  --green:#b509ac; --green-soft:#fbedfa; --hover-paper:#fcf5fb;
   --brand-solid:#86106b; --on-dark:#fff;
 }
 :root[data-theme=dark][data-accent=paper], :root[data-theme=dark] .theme-preview[data-palette=paper] {

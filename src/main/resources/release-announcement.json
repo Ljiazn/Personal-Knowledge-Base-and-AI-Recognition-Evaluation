@@ -7,8 +7,8 @@
   },
   "added": [
     {
-      "zh": "首页用图文和列表介绍笔记、背单词、代码可视化与识别实验。顶部保留常用入口，最近更新可直接展开对应版本的说明。",
-      "en": "The new home page introduces notes, vocabulary, code and image tools. Top shortcuts open familiar tools and recent updates link to the relevant release."
+      "zh": "电脑端首页和工作台采用左文右图的阅读布局。首页固定导航和页脚，顶部细线显示阅读进度。常用入口包含站内信、笔记、背单词、代码和识别实验，点击最近更新可直接展开版本说明。",
+      "en": "On desktop the home page and workspace pair text with a photo. Home has fixed navigation, a reading progress line and a slim footer. Shortcuts include inbox, notes, vocabulary, code and image tools. Recent updates open the relevant release."
     },
     {
       "zh": "按 Ctrl K 或点击放大镜，用中文或英文查找功能。上下键选择，回车打开，输入框内按 Esc 清空搜索。点击「试用工作台」可查看交互示例。",
@@ -16,6 +16,10 @@
     }
   ],
   "fixed": [
+    {
+      "zh": "修复窄屏通知列表超出屏幕的问题，确保「查看详情」和「已读」可见。启动器、安装指南和下载链接已更新至新的 GitHub 仓库地址。",
+      "en": "Kept notification actions on screen at narrow widths. Updated the launcher, installation guides and download links to the current GitHub repository."
+    },
     {
       "zh": "修复手机上个人设置菜单撑宽页面、遮住标题的问题。小屏幕可左右滑动菜单切换栏目。平板上英文页面名和搜索按钮分行显示，避免重叠。",
       "en": "Fixed settings overflow and overlapping headings on phones. Swipe the menu to change sections. On tablets, navigation wraps to keep the search button clear of the page title."

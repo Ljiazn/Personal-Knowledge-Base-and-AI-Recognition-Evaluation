@@ -43,12 +43,25 @@ const directory = computed(() => sections.map(section => ({
   ...section, links: section.links.filter(([to]) => available(to)),
 })).filter(section => section.links.length))
 const shortcuts = computed(() => [
+  { to: '/app/mail', icon: 'mail', zh: '站内信箱', en: 'Inbox' },
   { to: '/app/notes', icon: 'note', zh: '我的笔记', en: 'Notes' },
   { to: '/app/vocabulary', icon: 'book', zh: '背单词', en: 'Vocabulary' },
   { to: '/app/code-lab', icon: 'terminal', zh: '代码可视化', en: 'Code lab' },
   { to: '/app/upload', icon: 'images', zh: '识别实验', en: 'Image lab' },
 ].filter(item => available(item.to)))
 const preview = ref(false)
+const hasStudyLinks = computed(() => shortcuts.value.some(item => item.to !== '/app/mail'))
+const expanded = ref(false)
+const menuButton = ref<HTMLButtonElement>()
+function closeMenu() {
+  if (expanded.value) {
+    expanded.value = false
+    menuButton.value?.focus()
+  }
+}
+function leaveHeader(event: FocusEvent) {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) expanded.value = false
+}
 const search = ref(false)
 const query = ref('')
 const toolList = ref<HTMLUListElement>()
@@ -57,6 +70,7 @@ const hits = computed(() => directory.value.flatMap(group => group.links.filter(
   [zh, en, group.zh, group.en, to].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
 )))
 function openSearch() {
+  expanded.value = false
   query.value = ''
   search.value = true
 }
@@ -84,15 +98,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
 
 <template>
   <div id="introduction" class="reading-home">
-    <header class="masthead">
+    <header class="masthead" @keydown.esc="closeMenu" @focusout="leaveHeader">
       <div class="column">
         <nav class="shortcuts" :aria-label="t('常用功能', 'Shortcuts')">
           <RouterLink v-for="item in shortcuts" :key="item.to" :to="item.to"
             :title="t(item.zh, item.en)" :aria-label="t(item.zh, item.en)">
-            <AppIcon :name="item.icon" :size="23" />
+            <AppIcon :name="item.icon" :size="27" />
           </RouterLink>
         </nav>
-        <nav class="page-links" :aria-label="uiText('首页导航')">
+        <nav id="main-links" class="page-links" :class="{ expanded }" :aria-label="uiText('首页导航')" @click="expanded = false">
           <RouterLink to="/" aria-current="page">{{ uiText('首页') }}</RouterLink>
           <RouterLink to="/docs">{{ t('使用指南', 'Guide') }}</RouterLink>
           <RouterLink to="/models">{{ uiText('模型目录') }}</RouterLink>
@@ -107,6 +121,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
           <button type="button" :aria-label="uiText(themeStore.isDark() ? '切换到浅色' : '切换到暗色')" @click="themeStore.toggle()">
             <AppIcon :name="themeStore.isDark() ? 'sun' : 'moon'" :size="18" />
           </button>
+          <button ref="menuButton" type="button" class="nav-trigger" aria-controls="main-links" :aria-expanded="expanded"
+            :aria-label="t('切换导航菜单', 'Toggle navigation')" @click="expanded = !expanded"><AppIcon name="menu" :size="23" /></button>
         </div>
       </div>
     </header>
@@ -116,15 +132,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
       <section class="introduction" :aria-label="t('从这里开始', 'Getting started')">
         <img :src="studyPhoto" width="1086" height="1448" fetchpriority="high" :alt="t('海边窗前的书桌，摊开的笔记本和一杯咖啡', 'An open notebook and coffee at a window overlooking the sea')" />
         <p>{{ t('这里是你记录想法、学习英语和练习编程的地方。第一次来，可以先看看', 'A place to write, learn English and explore code. If you are new here, start with the ') }}<RouterLink to="/docs#first-session">{{ t('使用指南', 'quick start guide') }}</RouterLink>{{ t('，或', ' or ') }}<button class="inline" @click="preview = true">{{ t('试用工作台', 'preview the workspace') }}</button>{{ t('。', '.') }}</p>
-        <p v-if="shortcuts.length">{{ t('选一件今天想做的事。', 'What would you like to do today?') }}</p>
-        <ol v-if="shortcuts.length">
+        <p v-if="hasStudyLinks">{{ t('选一件今天想做的事。', 'What would you like to do today?') }}</p>
+        <ol v-if="hasStudyLinks">
           <li v-if="available('/app/notes')"><RouterLink to="/app/notes">{{ t('写笔记', 'Take notes') }}</RouterLink>{{ t('，把读到的句子、摘录和自己的理解放在一起。', ' and keep excerpts beside your own thoughts.') }}</li>
           <li v-if="available('/app/vocabulary')"><RouterLink to="/app/vocabulary">{{ t('背单词', 'Practise vocabulary') }}</RouterLink>{{ t('，听发音、记搭配，复习快要忘记的词。', ' with audio, collocations and spaced review.') }}</li>
           <li v-if="available('/app/code-lab')"><RouterLink to="/app/code-lab">{{ t('运行代码', 'Run code') }}</RouterLink>{{ t('，逐步观察变量、数组和函数调用的变化。', ' and step through variables, arrays and calls.') }}</li>
           <li v-if="available('/app/upload')"><RouterLink to="/app/upload">{{ t('识别图片', 'Explore images') }}</RouterLink>{{ t('，对照不同模型的结果，保存实验记录。', ', compare model outputs and save your experiments.') }}</li>
         </ol>
         <p>{{ t('不知道从哪本词书开始？试试', 'Unsure which word book to start with? Take the ') }}<RouterLink to="/vocabulary-test">{{ t('词汇量测试', 'vocabulary test') }}</RouterLink>{{ t('。勾选认识的词，或选择英译汉、汉译英，看看哪些词还需要练习。', '. Mark familiar words or translate between English and Chinese to see what to practise next.') }}</p>
-        <p class="smallprint">{{ t('测试无需登录，约需 3–10 分钟。', 'No sign-in needed. Allow 3–10 minutes.') }}</p>
+        <p>{{ t('测试无需登录，约需 3–10 分钟。', 'No sign-in needed. Allow 3–10 minutes.') }}</p>
+        <p>{{ t('想找其他工具？浏览', 'Looking for another tool? Browse the ') }}<a href="#collection">{{ t('功能索引', 'tool index') }}</a>{{ t('，或按 ', ' or press ') }}<button class="inline" @click="openSearch">Ctrl K</button>{{ t(' 搜索。', ' to search.') }}</p>
       </section>
       <section class="news" aria-labelledby="latest">
         <h2 id="latest"><RouterLink to="/updates">{{ t('最近更新', 'Latest updates') }}</RouterLink></h2>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import GettingStarted from '@/components/GettingStarted.vue'
+import studyPhoto from '@/assets/seaside-study.jpg'
 import VocabularyAssessmentEntry from '@/components/VocabularyAssessmentEntry.vue'
 import { uiText } from '@/i18n'
 
@@ -70,6 +71,8 @@ const date = (value: string) => Number.isFinite(Date.parse(value)) ? new Intl.Da
 
 <template>
   <div class="workspace-home">
+    <div class="workspace-intro">
+    <img class="desk-photo" :src="studyPhoto" width="1086" height="1448" alt="" />
     <header class="workspace-welcome">
       <AmbientWaves />
       <div><p class="page-kicker">{{ uiText('个人工作空间 / OVERVIEW') }}</p><h1>{{ uiText('欢迎回来，') }}<span>{{ authStore.state.user?.displayName || uiText('你') }}</span>。</h1><p>{{ uiText('继续学习，记录想法，把每一次探索留在这里。') }}</p></div>
@@ -78,6 +81,7 @@ const date = (value: string) => Number.isFinite(Date.parse(value)) ? new Intl.Da
     <nav v-if="actions.length" class="workspace-action-grid" :style="{ '--action-count': actions.length }" :aria-label="uiText('快速开始')">
       <RouterLink v-for="(item, index) in actions" :key="item.to" :to="item.to"><span class="workspace-action-top"><AppIcon :name="item.icon" :size="21" /><small>0{{ index + 1 }}</small></span><strong>{{ uiText(item.title) }}</strong><span>{{ uiText(item.detail) }}<AppIcon name="arrow" :size="16" /></span></RouterLink>
     </nav>
+    </div>
     <GettingStarted />
     <VocabularyAssessmentEntry v-if="authStore.has('vocabulary:use')" compact />
     <TodayLearning />
