@@ -17,6 +17,10 @@
   ],
   "fixed": [
     {
+      "zh": "修复手机上个人设置菜单撑宽页面、遮住标题的问题。小屏幕可左右滑动菜单切换栏目。",
+      "en": "Fixed the settings menu widening the page and overlapping headings on phones. Swipe the menu horizontally to change sections."
+    },
+    {
       "zh": "更新 DOMPurify 至 3.5.0，修复旧版模板内容净化问题。将开发工具 Vite 更新至 6.4.6，解决依赖检查报告的问题。",
       "en": "Updated DOMPurify to 3.5.0 to address template sanitization issues and Vite to 6.4.6 to resolve a dependency audit finding."
     }

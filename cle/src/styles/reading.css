@@ -45,6 +45,8 @@
 .portal-app .learning-note-row p { font-size: 14px; line-height: 1.85; }
 .portal-app .personal-settings .settings-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
 .portal-app .personal-settings .settings-card header :is(h2,h3) { font-weight: 500; }
+.personal-settings, .personal-settings .settings-content { grid-template-columns: minmax(0, 1fr); }
+.personal-settings .personal-settings-layout { min-width: 0; }
 .portal-app .vocabulary-page .vocab-tabs { padding: 0; background: none; border: 0; border-radius: 0; }
 .portal-app .vocabulary-page .vocab-tabs button { font-size: 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
 .portal-app .vocabulary-page .vocab-tabs button.active { background: transparent; border-color: var(--green); box-shadow: none; }
@@ -138,8 +140,15 @@ body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-sh
   .reading-login aside img { display: none; }
 }
 @media (max-width: 760px) {
+  .portal-app .personal-settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .personal-settings .settings-navigation.water-surface { position: relative; top: auto; }
+  .personal-settings .settings-navigation nav { display: flex; overflow-x: auto; }
+  .personal-settings .settings-navigation nav button { flex: none; white-space: nowrap; }
+  .portal-app .personal-settings .settings-card { padding-inline: 14px; }
+  .personal-settings .theme-palette-grid { gap: 10px; }
+  .personal-settings .theme-palette { overflow-wrap: anywhere; }
   .portal-app .workspace-header { width: calc(100% - 36px); }
-  .workspace-header .workspace-tools { position: relative; flex-wrap: wrap; top: 0; margin-top: 10px; }
+  .workspace-header .workspace-tools { position: relative; flex-wrap: wrap; top: 0; margin-top: 10px; gap: 4px; }
   .workspace-header .workspace-directory { margin-left: auto; }
   .workspace-header .workspace-breadcrumb { margin: 0; }
   .workspace-header .workspace-quick { margin-top: 6px; }
