@@ -6,9 +6,7 @@
 
 - 首页「最新文章」和导航栏的「博客」可打开学习手记。按主题或年份筛选，阅读后点击「返回博客」保留当前分类。公开文章单独维护，个人笔记不会自动公开。
 - 电脑端阅读长页时，顶栏下的细线显示滚动进度，右下角箭头返回顶部。模型目录可以输入 Kimi、千问或服务商名称筛选。
-
-- 在电脑上，首页和工作台采用 926 像素宽的阅读区。顶部的信封图标打开站内信，首页滚动时导航下方的细线显示当前位置。底部可直接回到开头。
-
+- 在电脑上，首页和工作台采用 926 像素宽的阅读区。点击顶部的信封图标可以打开站内信。
 - 点击放大镜或按 Ctrl K（Mac 上用 ⌘ K），输入中英文关键词。上下键选择，回车打开。输入框内按 Esc 先清空输入，再按一次退出。
 - 全站恢复系统鼠标。注册、找回密码、站内信、联系人、群组、代码和管理页面统一了文字、表格与分隔线。登录页增加「忘记账号？」说明，注册页按实际选择解释搜索范围。
 - 登录页、工作台、笔记、词汇和设置减少了阴影与厚边框。新配色「素笺」以白色为底，紫红色标出链接。已经选过的配色会保留，在「个人设置 → 外观」里可以更换。
@@ -16,11 +14,20 @@
 - 修复手机上个人设置菜单过宽、挡住下方标题的问题。小屏幕上可左右滑动菜单切换栏目，正文保持在屏幕内。
 - Windows 启动时显示准备进度。升级了 DOMPurify 和 Vite。完整的中英文说明见[更新日志](../CHANGELOG.md)。
 - 手机上的通知菜单会在工具栏下展开，直接查看详情或标记已读。启动器与下载链接已改用新的 GitHub 仓库地址。
-
 - 网络故障或请求频率过高时，账号验证页可重试并返回原页面。账号过期仍需重新登录。
 
 ## 安装与更新
 
 需要 Windows 10 或 11 x64 和 Docker Desktop 的 Linux 容器环境。先[备份数据](COMPOSE_BACKUP.md)，关闭旧启动器。请保留原安装数据和配置。
 
-从 [v0.16 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.16) 下载 `0.16.exe`，或完整解压 Windows 压缩包再运行其中的启动器。首次启动需要联网下载并校验配套文件。停止服务与常见问题见[桌面安装说明](TEST_RELEASE_0.11.md)。
+从 [v0.16 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.16) 下载 `0.16.exe`，或完整解压 Windows 压缩包再运行其中的启动器。首次启动需要联网下载并校验配套文件。
+
+首次登录使用 `admin`。从启动窗口「打开安装目录」，在 `.env` 里查看 `BOOTSTRAP_ADMIN_PASSWORD` 的初始值。改过密码后请用自己的新密码。升级保留原有账号与配置。
+
+关闭浏览器或启动器后，服务仍在运行。需要停止时，在 Docker Desktop 停止 `pkb-personal` 项目。启动失败时请先确认 Docker Desktop 正在运行并且能访问 GitHub，保留原数据卷与配置文件。
+
+## 发布核验
+
+[源码检查](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/actions/runs/50192504876) 的 11 项任务全部通过。已核对发布页 13 个文件的大小和 SHA-256，重新下载并验证了启动器和运行包。安装版通过了 60 项 HTTP 检查，其中 51 项验证未登录访问限制。
+
+下载后可用 PowerShell 运行 `Get-FileHash .\0.16.exe`，与 [SHA256SUMS](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.16/SHA256SUMS) 中的同名记录核对。
