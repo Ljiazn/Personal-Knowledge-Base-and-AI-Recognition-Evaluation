@@ -14,7 +14,15 @@ const plot=computed(()=>functionPlot(record.value?.coefficients||[],minimum.valu
 const value=computed(()=>formulaValue(record.value?.coefficients||[],size.value))
 const order=computed(()=>props.analysis?.complexity?.replace(/\^([234])/g,(_,power:string)=>({'2':'²','3':'³','4':'⁴'}[power]||power)))
 const labels={loop:'循环体执行',condition:'循环条件判断',update:'循环变量更新',branch:'分支条件判断'}
+const trials=computed(()=>{
+  const a=props.analysis
+  if(!a?.size || a.partial || !a.checks?.length || a.status!=='derived')return []
+  return [...a.checks,{n:a.size.value,status:'matched',counts:a.records.map(r=>r.measured)}].sort((x,y)=>x.n-y.n)
+})
+const loops=computed(()=>records.value.map((r,index)=>({r,index})).filter(x=>x.r.kind==='loop'))
+const metricIndex=computed(()=>record.value?records.value.indexOf(record.value):-1)
 const reasons:Record<string,string>={
+  VARIABLE_STEP:'步长取决于变量，不能用固定步长求和。',COUNTEREXAMPLE:'换一个规模后发现反例，已撤下通用公式。',
   WHILE:'while 循环的终止方式尚未推导。',CALL_OR_RECURSION:'包含函数调用或递归，尚未建立递推关系。',CALL_COST:'包含尚未建模的内置操作。',BULK_OPERATION:'包含批量操作，不能按一次标量操作计算。',
   CHANGING_BOUND:'循环中可能修改边界或计数变量。',EARLY_EXIT:'包含提前返回、break 或 continue，次数取决于执行路径。',MULTIPLE_SIZES:'涉及多个独立输入规模，暂不简化为单变量公式。',LOOP_FORM:'当前公式分析支持步长为 1 或 −1 的 for / range 循环。',
   BOUND:'循环边界不是当前可证明的线性表达式。',CONDITIONAL_LOOP:'分支会影响循环是否执行。',COUNTER_SHADOW:'循环计数变量存在重名或规模变量冲突。',EMPTY_DOMAIN:'循环区间需要分段讨论，暂不生成统一公式。',OUTSIDE_DOMAIN:'当前输入不在可推导公式的适用区间内。',NEGATIVE_SIZE:'当前规模为负数，暂不生成增长曲线。',
@@ -51,6 +59,7 @@ const short=(n:number)=>new Intl.NumberFormat(undefined,{notation:n>=100000?'com
   <section class="math-analysis" :aria-label="uiText('数学分析')">
     <header><div><span class="math-kicker">COUNT / DERIVE / EXPLORE</span><h3>{{uiText('从执行次数，到增长规律')}}</h3></div><strong v-if="analysis?.status==='derived'" class="math-order"><MathFormula :value="order||''" /></strong></header>
     <p v-if="!analysis" class="math-note">{{uiText('这条旧记录没有数学分析，重新运行代码即可生成。')}}</p>
+    <p v-else-if="analysis.counterexample" class="math-warning">{{uiText(reasons.COUNTEREXAMPLE)}} n = {{analysis.counterexample.n}} · L{{analysis.counterexample.line}} · {{uiText(labels[analysis.counterexample.kind])}} · {{uiText('公式预测')}} {{analysis.counterexample.predicted}} · {{uiText('实际记录')}} {{analysis.counterexample.measured}}</p>
     <p v-else-if="analysis.status==='unavailable'" class="math-note">{{uiText(reasons[analysis.reason||'']||reasons.UNSUPPORTED)}} {{uiText('仍可查看本次实测次数；不会用一条运行记录拟合通用公式。')}}</p>
     <template v-else>
       <p class="math-note">{{uiText('循环增长阶，按标量操作为常数成本建模。')}} {{uiText('不等于实际耗时；输出、内置操作和大整数的内部成本未计入。')}}</p>
@@ -59,6 +68,24 @@ const short=(n:number)=>new Intl.NumberFormat(undefined,{notation:n>=100000?'com
       <p v-if="analysis.partial" class="math-note math-warning">{{uiText('本次执行未完成：实测仅为已执行部分，公式表示满足假设时的完整次数。')}}</p>
       <template v-if="record">
         <label class="math-metric-label">{{uiText('选择计数对象')}}<SelectField><select v-model="selected" class="field-input" :aria-label="uiText('选择计数对象')"><option v-for="item in records" :key="item.id" :value="item.id">L{{item.line}} · {{uiText(labels[item.kind])}}</option></select></SelectField></label>
+        <section v-if="trials.length" class="trials">
+          <h4>{{uiText('多规模实测')}}</h4>
+          <p>{{uiText('点击行号切换公式。表内为独立执行的计数，曲线为公式推算。有限样本一致不能证明所有规模都成立。')}}</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>n</th><th v-for="{r} in loops" :key="r.id" :class="{chosen:r===record}">
+                <button type="button" @click="selected=r.id">L{{r.line}} · {{uiText(labels.loop)}}<br>{{['Θ(1)','Θ(n)','Θ(n²)','Θ(n³)','Θ(n⁴)'][r.degree]}}</button>
+              </th><th>{{uiText('公式预测')}}</th><th>{{uiText('实际记录')}}</th></tr></thead>
+              <tbody><tr v-for="point in trials" :key="point.n" :class="{base:point.n===analysis.size?.value}">
+                <th>{{point.n}} {{point.n===analysis.size?.value?'•':''}}</th>
+                <td v-for="{r,index} in loops" :key="r.id" :class="{chosen:r===record}">{{point.counts?.[index]??'—'}}</td>
+                <td>{{point.n===analysis.size?.value?record.predicted:formulaValue(record.coefficients,point.n)}}</td>
+                <td>{{point.counts?.[metricIndex]??'—'}}</td>
+              </tr></tbody>
+            </table>
+          </div>
+          <p>• {{uiText('原始输入')}}　{{uiText('末两列对应所选计数对象。横线表示该次未完成，不参与核对。')}}</p>
+        </section>
         <div class="math-proof">
           <span>{{uiText('由循环边界求和')}}</span><div class="math-sum"><MathFormula :value="record.summation" display /></div>
           <div class="math-formula"><MathFormula :value="'T(n) = '+record.formula" display /></div>
@@ -88,5 +115,15 @@ const short=(n:number)=>new Intl.NumberFormat(undefined,{notation:n>=100000?'com
 </template>
 
 <style scoped>
+.trials{margin:16px 0 20px}
+.trials h4{font-size:15px;margin:0}
+.trials p{color:var(--muted);font-size:12px}
+.scroll{overflow:auto}
+.trials table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;white-space:nowrap}
+.trials :is(th,td){text-align:right;border-bottom:1px solid var(--line);padding:6px 9px}
+.trials button{font:inherit;color:var(--green);cursor:pointer;border:0;background:none;padding:0}
+.trials .chosen{background:var(--green-soft)}
+.trials .base{font-weight:700;color:var(--green)}
+
 .math-analysis{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--ink)}.math-analysis header{display:flex;align-items:center;justify-content:space-between;gap:14px}.math-kicker{font:9px/1.8 Consolas,monospace;letter-spacing:.12em;color:var(--muted)}.math-analysis h3{font-size:17px!important;margin:5px 0 12px!important;font-weight:500}.math-order{font:24px Georgia,serif;white-space:nowrap;color:var(--green)}.math-note{font-size:11px;color:var(--muted);line-height:1.9;margin:10px 0}.math-size-note{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 8px}.math-size-note>code{padding:4px 10px;background:var(--green-soft);border-radius:5px;color:var(--green)}.math-size-note span{color:var(--muted)}.math-warning{border-inline-start:2px solid var(--green);padding-left:12px}.math-metric-label{display:grid;gap:7px;margin:20px 0 14px;color:var(--muted)}.math-metric-label :deep(.field-input){font-size:12px;min-height:40px}.math-proof{padding:20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--green) 3%,var(--paper))}.math-proof>span{font-size:10px;color:var(--muted)}.math-sum{display:block;font:18px/1.8 Georgia,serif;margin-top:14px;overflow-wrap:anywhere}.math-formula{font:26px/1.6 Georgia,'Times New Roman',serif;color:var(--green);padding:8px 0 14px;overflow-wrap:anywhere}.math-check{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:10px;color:var(--muted)}.math-check b{font:14px Consolas,monospace;margin-left:6px;color:var(--ink)}.math-match{margin-left:auto;color:var(--green)}.math-plot-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:23px}.math-plot-heading h4{font-size:13px;font-weight:500;margin:0}.math-plot-heading .button{font-size:10px;min-height:30px;padding:5px 9px}.math-chart-wrap{margin:16px 0 4px}.math-chart{width:100%;display:block;overflow:visible}.math-chart text{font:11px Consolas,monospace;fill:var(--muted)}.math-grid{stroke:var(--line);stroke-dasharray:3 5;fill:none}.math-area{fill:var(--green);opacity:.055}.math-curve{stroke:var(--green);stroke-width:2.4;fill:none;stroke-linejoin:round}.math-guide{stroke:var(--green);stroke-dasharray:4 5;opacity:.3;fill:none}.math-dot{fill:var(--green);stroke:var(--paper);stroke-width:2}.math-tooltip{pointer-events:none}.math-tooltip rect{fill:var(--paper);stroke:var(--line)}.math-tooltip text{fill:var(--ink);font-size:12px}.math-explore{display:flex;align-items:end;flex-wrap:wrap;gap:14px;font-size:10px;color:var(--muted)}.math-explore label{display:grid;gap:4px;max-width:100px}.math-explore input{box-sizing:border-box;width:92px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font:12px Consolas,monospace}.math-explore :deep(.compact-select){font-size:12px}.math-explore output{margin-left:auto;font:14px Consolas,monospace;color:var(--ink);padding-bottom:6px}.math-range{width:100%;accent-color:var(--green);margin-top:16px;cursor:pointer}.math-table,.math-assumptions{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;font-size:11px}.math-table summary,.math-assumptions summary{cursor:pointer;color:var(--ink)}.math-table>div{overflow:auto;max-height:280px}.math-table table{width:100%;border-collapse:collapse;font-size:10px;margin-top:12px;text-align:left}.math-table th{color:var(--muted);font-weight:400}.math-table td,.math-table th{padding:8px 5px;border-bottom:1px solid var(--line)}.math-table button{border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:left;padding:0}.math-table .selected{background:var(--green-soft)}.math-branch{padding-left:12px;border-left:2px solid var(--line)}.math-assumptions p{color:var(--muted)}
 </style>

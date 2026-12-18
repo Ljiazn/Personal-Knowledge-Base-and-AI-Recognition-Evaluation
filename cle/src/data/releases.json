@@ -1,6 +1,39 @@
 {
-  "current": "0.16",
+  "current": "0.17",
   "releases": [
+    {
+      "version": "0.17",
+      "status": "ready",
+      "date": "2026-12-18",
+      "title": {
+        "zh": "循环计数与多规模核对",
+        "en": "Loop counts across input sizes"
+      },
+      "added": [
+        {
+          "zh": "代码可视化新增 Java 对比例题。同为 28 次的两个循环在 n = 16 时分别执行 120 和 60 次。概览中可按行切换公式。",
+          "en": "Compare two Java loops with 28 iterations each at n = 8 and 120 versus 60 at n = 16. Select a loop in Overview to inspect its formula."
+        }
+      ],
+      "improved": [
+        {
+          "zh": "对可识别的整数参数和整数字面量，完整运行后最多补测四个规模。只记录计数，不生成额外回放或历史。",
+          "en": "For supported integer arguments and literal sizes, up to four bounded checks collect counts without extra traces or history."
+        }
+      ],
+      "fixed": [
+        {
+          "zh": "修正倒序循环逐轮次数，拒绝变量步长和不可靠的跨轮边界。发现反例时隐藏公式与曲线并指出差异。",
+          "en": "Corrected descending term order and rejected variable steps and unreliable loop-carried bounds. Counterexamples replace the formula and plot."
+        }
+      ],
+      "notes": [
+        {
+          "zh": "在代码可视化选择“同为 28 次，增长相同吗？”并载入、运行、打开概览。横线代表未完成，有限次核对不证明普遍正确。旧记录需重新运行。",
+          "en": "Load the 28-iteration example, run it and open Overview. Dashes indicate incomplete checks. Agreement is not proof. Rerun old records to see the checks."
+        }
+      ]
+    },
     {
       "version": "0.16",
       "status": "published",

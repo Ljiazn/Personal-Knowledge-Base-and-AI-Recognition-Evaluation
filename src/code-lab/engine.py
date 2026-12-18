@@ -5,6 +5,7 @@ subset. It has no user-accessible filesystem, network, imports or reflection.
 Unsupported semantics fail closed, including unused unsupported code.
 """
 import ast
+from copy import deepcopy
 import collections
 import json
 import math
@@ -95,6 +96,8 @@ def detect(code):
 
 class Engine(JavaRuntime):
     def __init__(self, request):
+        self.count_only = False
+        self.override = None
         self.source = request.get('source', '')
         if not isinstance(self.source, str) or not self.source.strip(): raise Fault('请先输入代码。', code='INPUT')
         if len(self.source.encode()) > LIMITS['sourceBytes'] or len(self.source.splitlines()) > LIMITS['lines']:
@@ -120,6 +123,7 @@ class Engine(JavaRuntime):
             raise Fault('入口应为函数名称。', code='INPUT')
         if not isinstance(self.arguments, list) or len(self.arguments) > 16: raise Fault('参数应为 JSON 数组，最多 16 项。', code='INPUT')
         self.checked(self.arguments)
+        self.original_arguments = deepcopy(self.arguments)
 
     def line(self, n): return max(1, n.start_point.row + 1 - self.offset)
 
@@ -128,7 +132,7 @@ class Engine(JavaRuntime):
     def tick(self, n):
         self.ops += 1
         self.last = n
-        if self.ops > LIMITS['operations'] or time.monotonic() > self.deadline:
+        if self.ops > (3000 if self.count_only else LIMITS['operations']) or time.monotonic() > self.deadline:
             raise Fault('达到运算或时间上限；已保留截止前的回放。', n, 'LIMIT')
 
     def checked(self, value, depth=0):
@@ -164,6 +168,9 @@ class Engine(JavaRuntime):
         return value
 
     def emit(self, n, event='statement', detail=None):
+        if self.count_only:
+            self.event_counts[(n.start_byte,event)] += 1
+            return
         if len(self.steps) >= LIMITS['steps']: raise Fault('已达到 1000 步回放上限。', n, 'LIMIT')
         self.snapshot_nodes = 0
         frames=[]
@@ -355,6 +362,7 @@ class Engine(JavaRuntime):
         if n is None:return None
         self.tick(n);t=n.type;cs=children(n);raw=text(n)
         if t in NUMBERS:
+            if self.override and n.start_byte == self.override[0]: return self.override[1]
             raw=raw.replace('_','')
             if re.search(r'[.eE]',raw) and not raw.lower().startswith(('0x','0b')):return self.checked(float(raw))
             if re.search(r'[uUlLfFdD]$',raw) and not raw.lower().startswith('0x'):raise Fault('暂不支持数值类型后缀。',n)
@@ -604,6 +612,24 @@ class Engine(JavaRuntime):
                 'basis':'从固定边界的单规模 for / range 循环逐层求和；使用单位标量成本模型。详细公式、适用范围与核对结果见 analysis。',
                 'measured':'steps 是记录的语句与控制事件；operations 是解释器表达式求值次数，不等于 CPU 指令。'}
 
+    def probe(self, size, value):
+        # Reparse in a fresh interpreter. No extra trace, persistent run or
+        # recursive analysis. All probes share a small wall-clock budget.
+        if not hasattr(self,'probe_deadline'):
+            self.probe_deadline = min(self.deadline, time.monotonic()+0.25)
+        if time.monotonic() >= self.probe_deadline: return None
+        args = deepcopy(self.original_arguments)
+        if size['origin']=='parameter': args[size['index']] = value
+        try:
+            probe = Engine(dict(source=self.source, language=self.language,
+                                entry=self.entry, arguments=args))
+            probe.count_only = True
+            probe.deadline = self.probe_deadline
+            if size['origin']=='literal': probe.override = (size['offset'],value)
+            return probe if probe.run() == 'completed' else None
+        except (Fault,ValueError,TypeError,IndexError,KeyError,OverflowError,RecursionError):
+            return None
+
     def run(self):
         result=None;error=None;status='completed'
         try:
@@ -622,6 +648,7 @@ class Engine(JavaRuntime):
             error={'code':'RUNTIME','message':'运算失败：'+type(e).__name__+'。请检查类型、除数和下标。','line':self.line(self.last)};status='error'
         except (Return,Break,Continue):
             error={'code':'SYNTAX','message':'return / break / continue 所在位置不正确。','line':self.line(self.last)};status='error'
+        if self.count_only: return status
         from analysis import analyze
         analysis=analyze(self,status)
         complexity=self.complexity(analysis)

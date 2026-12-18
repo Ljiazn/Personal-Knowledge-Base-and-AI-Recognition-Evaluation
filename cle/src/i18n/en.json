@@ -1,4 +1,11 @@
 {
+  "同为 28 次，增长相同吗？": "28 iterations each. Same growth?",
+  "步长取决于变量，不能用固定步长求和。": "The step depends on a variable. Fixed-step summation does not apply.",
+  "换一个规模后发现反例，已撤下通用公式。": "A different input size contradicted the formula. The generalization has been withheld.",
+  "多规模实测": "Measured across input sizes",
+  "点击行号切换公式。表内为独立执行的计数，曲线为公式推算。有限样本一致不能证明所有规模都成立。": "Select a line to inspect its formula. Counts come from separate runs. The curve is calculated. Agreement at sampled sizes is not a proof.",
+  "公式预测": "Predicted",
+  "末两列对应所选计数对象。横线表示该次未完成，不参与核对。": "The last two columns follow the selected metric. A dash marks an incomplete run excluded from verification.",
   "当前登录": "Signed in",
   "忘记账号？": "Forgot your username?",
   "可以直接用身份码或已验证的邮箱登录。若曾在这台设备记住账号，可从上方列表选择，也可以查看浏览器密码管理器中为本站保存的用户名。": "Sign in with your identity code or verified email. If you saved an account on this device, choose it above or check the username saved for this site in your browser’s password manager.",

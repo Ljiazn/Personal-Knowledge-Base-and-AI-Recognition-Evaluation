@@ -17,7 +17,25 @@ import 'prismjs/components/prism-java'
 import {samples,languageNames,mainSetupHint,replayMatchesEditor,occurrences,valueText,isObjectValue,arrayViews,traceSvg,type Language,type Run,type RunSummary,type Value} from '@/lib/codeLab'
 
 const language=ref<Language>('auto'),source=ref(samples.python.source),entry=ref('sort'),args=ref(samples.python.args)
-const example=ref<Exclude<Language,'auto'>>('python'),busy=ref(false),error=ref(''),historyError=ref('')
+const contrast = {
+  entry:'compare', args:'[8]',
+  source:`static int compare(int n) {
+    int a = 0;
+    int b = 0;
+    for (int i = 1; i < n; i++) {
+        for (int j = i + 1; j <= n; j++) {
+            a += 1;
+        }
+    }
+    for (int i = 1; i < n; i++) {
+        for (int j = 1; j <= 4; j++) {
+            b += 1;
+        }
+    }
+    return a - b;
+}`
+}
+const example=ref<Exclude<Language,'auto'>|'contrast'>('python'),busy=ref(false),error=ref(''),historyError=ref('')
 // API traces are immutable snapshots; only the selected step needs reactive updates.
 const run=shallowRef<Run>(),history=ref<RunSummary[]>([]),stepIndex=ref(0),selectedLine=ref(0),speed=ref(700),playing=ref(false)
 const historyLoading=ref(false),historyGuard=createRequestGuard()
@@ -61,7 +79,7 @@ function advance(){if(disposed||!playing.value)return;if(stepIndex.value>=(trace
 function play(){if(playing.value){stop();return}if(!trace.value?.steps.length)return;if(stepIndex.value>=trace.value.steps.length-1)stepIndex.value=0;playing.value=true;timer=window.setTimeout(advance,speed.value)}
 function setLine(line:number){selectedLine.value=line;const steps=trace.value?occurrences(trace.value,line):[];if(steps.length)select(steps[0])}
 function loadExample(){if(busy.value||saving.value||pending.value)return;confirmDiscard(applyExample)}
-function applyExample(){const s=samples[example.value];source.value=s.source;entry.value=s.entry;args.value=s.args;language.value=example.value;error.value='';savedEditor.value=editorKey()}
+function applyExample(){const s=example.value==='contrast'?contrast:samples[example.value];source.value=s.source;entry.value=s.entry;args.value=s.args;language.value=example.value==='contrast'?'java':example.value;error.value='';savedEditor.value=editorKey()}
 async function loadHistory(){
   const attempt=historyGuard.start();historyLoading.value=true
   try{const items=await request<RunSummary[]>('/code-lab/runs',{signal:attempt.signal});if(!disposed&&attempt.current()){history.value=items;historyError.value=''}}
@@ -100,7 +118,7 @@ onBeforeUnmount(()=>{disposed=true;version++;controller.abort();historyGuard.can
     <div class="lab-workspace">
       <section class="lab-editor lab-panel" :aria-busy="busy">
         <div class="lab-section-heading"><h2>{{uiText('代码')}}</h2><span>{{source.split('\n').length}} / 400 {{uiText('行')}}</span></div>
-        <div class="lab-controls"><label>{{uiText('语言')}}<SelectField><select v-model="language" class="field-input" :disabled="busy||!!pending||saving"><option v-for="(name,key) in languageNames" :key="key" :value="key">{{uiText(name)}}</option></select></SelectField></label><label>{{uiText('示例')}}<SelectField><select v-model="example" class="field-input" :disabled="busy||!!pending||saving"><option value="python">Python · {{uiText('冒泡排序')}}</option><option value="c">C · {{uiText('冒泡排序')}}</option><option value="java">Java · {{uiText('主类与辅助类')}}</option><option value="javascript">JavaScript · {{uiText('冒泡排序')}}</option></select></SelectField></label><button type="button" class="button button--ghost" :disabled="busy||!!pending||saving" @click="loadExample">{{uiText('载入')}}</button></div>
+        <div class="lab-controls"><label>{{uiText('语言')}}<SelectField><select v-model="language" class="field-input" :disabled="busy||!!pending||saving"><option v-for="(name,key) in languageNames" :key="key" :value="key">{{uiText(name)}}</option></select></SelectField></label><label>{{uiText('示例')}}<SelectField><select v-model="example" class="field-input" :disabled="busy||!!pending||saving"><option value="python">Python · {{uiText('冒泡排序')}}</option><option value="c">C · {{uiText('冒泡排序')}}</option><option value="java">Java · {{uiText('主类与辅助类')}}</option><option value="contrast">Java · {{uiText('同为 28 次，增长相同吗？')}}</option><option value="javascript">JavaScript · {{uiText('冒泡排序')}}</option></select></SelectField></label><button type="button" class="button button--ghost" :disabled="busy||!!pending||saving" @click="loadExample">{{uiText('载入')}}</button></div>
         <label class="sr-only" for="code-source">{{uiText('代码内容')}}</label><textarea id="code-source" v-model="source" class="lab-source" spellcheck="false" autocapitalize="off" autocomplete="off" :disabled="busy||!!pending||saving" maxlength="16000" />
         <div class="lab-inputs"><label>{{uiText('入口函数')}} <HelpHint label="入口函数" text="C / Java 留空时寻找 main。Java 可填写 类名.方法名 选择静态入口；实例方法请在 main 中创建对象后调用。Python / JavaScript 留空从顶层执行。"/><input v-model="entry" class="field-input" :disabled="busy||!!pending||saving" placeholder="sort" maxlength="60" autocomplete="off" /></label><label>{{uiText('参数（JSON）')}} <HelpHint label="参数说明" text="最外层数组的每一项对应一个函数参数。例如 [[5,2,8,1],4] 表示传入一个数组和整数 4。"/><input v-model="args" class="field-input lab-mono" :disabled="busy||!!pending||saving" maxlength="8000" placeholder="[[5, 2, 8, 1]]" spellcheck="false" /></label></div>
         <aside v-if="setupHint" class="lab-entry-hint" role="status">

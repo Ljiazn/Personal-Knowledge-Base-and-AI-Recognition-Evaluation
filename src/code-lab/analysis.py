@@ -105,6 +105,7 @@ class Analyzer:
         self.root = field(engine.functions[engine.entry], 'body') if engine.entry in engine.functions else engine.root
         self.env, self.lengths, self.candidates, self.records, self.notes = {}, {}, [], [], []
         self.size, self.minimum, self.work = None, 0, 0
+        self.descending = set()
         self.loops = [n for n in walk(self.root) if n.type == 'for_statement']
         if len(self.loops) > 16: raise Unknown('ANALYSIS_LIMIT')
         if any(n.type == 'identifier' and len(text(n)) > 64 for n in walk(self.root)): raise Unknown('ANALYSIS_LIMIT')
@@ -114,13 +115,13 @@ class Analyzer:
             fn = engine.functions[engine.entry]; decl = field(fn, 'declarator')
             parameters = field(decl, 'parameters') if decl else field(fn, 'parameters')
             params = [p for p in children(parameters) if not (p.type == 'parameter_declaration' and text(field(p,'type')) == 'void' and not field(p,'declarator'))]
-            for p, value in zip(params, engine.arguments):
+            for index,(p, value) in enumerate(zip(params, engine.arguments)):
                 key = field(p, 'name','declarator') or p
                 if key.type == 'array_declarator': key = field(key, 'declarator')
                 name = text(key)
                 if type(value) is int:
                     self.env[name] = Poly.number(value)
-                    self.candidates.append(dict(name=name, value=value, origin='parameter', node=None))
+                    self.candidates.append(dict(name=name, value=value, origin='parameter', node=None, index=index))
                 elif isinstance(value, list):
                     self.lengths[name] = Poly.number(len(value))
                     self.candidates.append(dict(name=name, value=len(value), origin='length', node=None))
@@ -134,7 +135,7 @@ class Analyzer:
                         raw = p.at(0)
                         if raw.denominator == 1:
                             self.env[name] = p
-                            self.candidates.append(dict(name=name, value=int(raw), origin='literal' if value.type in ('integer','number','number_literal','decimal_integer_literal') else 'derived', node=node.start_byte))
+                            self.candidates.append(dict(name=name, value=int(raw), offset=value.start_byte, origin='literal' if value.type in ('integer','number','number_literal','decimal_integer_literal') else 'derived', node=node.start_byte))
                 except Unknown: pass
         headers = ' '.join(text(field(n,'right','condition'))+' '+text(field(n,'initializer','init')) for n in self.loops)
         used = [c for c in self.candidates if re.search(r'\b'+re.escape(c['name'])+r'\b', headers)]
@@ -179,7 +180,7 @@ class Analyzer:
             if text(n) not in env or env[text(n)] is None: raise Unknown('BOUND')
             return env[text(n)]
         if re.fullmatch(r'\d+', text(n)):
-            if len(text(n)) > 12: raise Unknown('BOUND')
+            if len(text(n)) > 12 or (self.engine.language in ('java','c') and len(text(n))>1 and text(n).startswith('0')): raise Unknown('BOUND')
             return Poly.number(int(text(n)))
         array = self.array_length(n)
         if array: return self.lengths.get(array) or self.fail('BOUND')
@@ -252,7 +253,12 @@ class Analyzer:
             if not 1 <= len(args) <= 3: raise Unknown('LOOP_FORM')
             start = Poly.number(0) if len(args) == 1 else self.expr(args[0],env)
             end = self.expr(args[0] if len(args) == 1 else args[1], env)
-            step = self.expr(args[2], env).at(0) if len(args) == 3 else 1
+            if len(args)==3 and any(x.type=='identifier' for x in walk(args[2])):
+                raise Unknown('VARIABLE_STEP')
+            stride = self.expr(args[2], env) if len(args) == 3 else Poly.number(1)
+            if stride.degree(): raise Unknown('VARIABLE_STEP')
+            step = stride.at(0)
+            if step == -1: self.descending.add(name)
             if step not in (-1,1): raise Unknown('LOOP_FORM')
             lower, upper = (start,end) if step == 1 else (end + 1,start + 1)
         else:
@@ -267,6 +273,7 @@ class Analyzer:
             if update_text in (name+'++','++'+name,name+'+=1') and op in ('<','<='):
                 lower,upper = start,end + (1 if op == '<=' else 0)
             elif update_text in (name+'--','--'+name,name+'-=1') and op in ('>','>='):
+                self.descending.add(name)
                 lower,upper = end + (1 if op == '>' else 0),start + 1
             else: raise Unknown('LOOP_FORM')
         if not re.fullmatch(r'[A-Za-z_]\w*',name) or name == 'n' or name in [d[0] for d in domains]: raise Unknown('COUNTER_SHADOW')
@@ -284,8 +291,26 @@ class Analyzer:
         if update:
             self.record(n,'condition',count + 1,domains,'condition')
             self.record(update,'update',count,domains,'update',line=self.engine.line(n))
-        local = dict(env); local[name] = Poly.var(name)
-        self.visit(field(n,'body'),local,domains + [(name,lower,upper)])
+        # Values written by an iteration cannot be carried into the next one
+        # as constants. An unconditional assignment can re-establish a value.
+        local = dict(env)
+        body = field(n,'body')
+        for node in walk(body):
+            if node.type in ('assignment','assignment_expression','augmented_assignment','update_expression'):
+                target = field(node,'left','argument') or next(iter(children(node)),None)
+                if target and target.type == 'identifier':
+                    key = text(target)
+                    if key in local and local[key] is not None and local[key].degree()==0:
+                        if any(key == text(x) for head in (field(n,'condition'),field(n,'right'))
+                               if head for x in walk(head) if x.type=='identifier'):
+                            raise Unknown('CHANGING_BOUND')
+                        local[key] = None
+                        env[key] = None
+        local[name] = Poly.var(name)
+        self.visit(body,local,domains + [(name,lower,upper)])
+        self.descending.discard(name)
+        if self.engine.language == 'python' or init.type == 'assignment_expression':
+            env[name] = None
         # Changed ordinary variables are not assumed invariant after a loop.
         for key in set(env) & set(local):
             if local[key] is None: env[key] = None
@@ -299,6 +324,7 @@ class Analyzer:
                 lo,hi = lower.at(current),upper.at(current)
                 if lo.denominator == hi.denominator == 1 and 0 < hi-lo <= 12:
                     example = [int(p.sub(name,Poly.number(i)).at(current)) for i in range(int(lo),int(hi))]
+                    if name in self.descending: example.reverse()
             expression = f'Σ({name}={lower.display()}…{(upper-1).display()}) [{expression}]'
             p = summation(p,name,lower,upper)
         if any(set(k) - {'n'} for k in p.terms): raise Unknown('MULTIPLE_SIZES')
@@ -382,6 +408,7 @@ class Analyzer:
         self.visit(self.root,dict(self.initial),[])
         current = self.size['value'] if self.size else 0
         if current < self.minimum: raise Unknown('OUTSIDE_DOMAIN')
+        self.polynomials = [r['_poly'] for r in self.records]
         for record in self.records:
             p = record.pop('_poly'); value = p.at(current)
             if value.denominator != 1 or value < 0: raise Unknown('VERIFICATION')
@@ -391,7 +418,7 @@ class Analyzer:
             if self.status == 'completed' and record['measured'] != value: raise Unknown('VERIFICATION')
         degree = max((r['degree'] for r in self.records),default=0)
         growth = '1' if not degree else 'n' if degree == 1 else f'n^{degree}'
-        size = {k:v for k,v in self.size.items() if k != 'node'} if self.size else None
+        size = {k:v for k,v in self.size.items() if k not in ('node','offset','index')} if self.size else None
         return dict(version=1,status='derived',size=size,minimum=self.minimum,maximum=512,records=self.records,notes=self.notes,
                     complexity=f'Θ({growth})',upperBound=f'O({growth})',degree=degree,
                     costModel='scalar-unit-cost',partial=self.status != 'completed')
@@ -399,7 +426,44 @@ class Analyzer:
 
 def analyze(engine, status):
     if status == 'error': return dict(version=1,status='unavailable',reason='RUN_ERROR',records=[])
-    try: return Analyzer(engine,status).analyze()
+    try:
+        analyzer = Analyzer(engine,status)
+        result = analyzer.analyze()
+        if status == 'completed' and analyzer.size and result['records']:
+            verify_sizes(analyzer, result)
+        return result
     except Unknown as e: return dict(version=1,status='unavailable',reason=str(e),records=[])
     except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError,OverflowError):
         return dict(version=1,status='unavailable',reason='UNSUPPORTED',records=[])
+
+
+def verify_sizes(analyzer, result):
+    # Bounded counterexample search, never a proof or a source of coefficients.
+    size = analyzer.size
+    if size['origin'] not in ('parameter', 'literal'):
+        return
+    base = size['value']
+    checks = result['checks'] = []
+    for n in dict.fromkeys((analyzer.minimum, max(2,analyzer.minimum+1), 8, 16)):
+        if n == base or n < analyzer.minimum:
+            continue
+        engine = analyzer.engine
+        probe = engine.probe(size, n)
+        if probe is None:
+            checks.append(dict(n=n,status='skipped'))
+            continue
+        counts = []
+        for i,record in enumerate(result['records']):
+            offset,kind = record['id'].split(':')
+            actual = (probe.loop_visits[int(offset)] if kind=='loop' else
+                      probe.event_counts[int(offset),kind])
+            expected = analyzer.polynomials[i].at(n)
+            if actual != expected:
+                result.update(status='unavailable',reason='COUNTEREXAMPLE',records=[],
+                              counterexample=dict(n=n,line=record['line'],kind=kind,
+                                                  predicted=int(expected),measured=actual))
+                for key in ('degree','complexity','upperBound','checks','notes'):
+                    result.pop(key,None)
+                return
+            counts.append(actual)
+        checks.append(dict(n=n,status='matched',counts=counts))

@@ -5,7 +5,10 @@ export function isObjectValue(value:Value|undefined):value is ObjectValue{return
 export interface Frame {name:string;variables:Record<string,Value>}
 export interface Step {line:number;event:string;frames:Frame[];outputLength:number;detail?:Value}
 export interface CountFormula {id:string;line:number;kind:'loop'|'condition'|'update'|'branch';summation:string;formula:string;coefficients:number[];measured:number;predicted:number;degree:number;exampleTerms?:number[];verification:'matched'|'partial'}
-export interface MathAnalysis {version:number;status:'derived'|'unavailable';reason?:string;size?:{name:string;value:number;symbol:string;origin:'parameter'|'literal'|'derived'|'length'}|null;minimum?:number;maximum?:number;records:CountFormula[];notes?:{line:number;kind:'always-false'|'data-dependent'}[];complexity?:string;degree?:number;partial?:boolean}
+export interface MathAnalysis {
+  checks?:{n:number;status:'matched'|'skipped';counts?:number[]}[]
+  counterexample?:{n:number;line:number;kind:CountFormula['kind'];predicted:number;measured:number}
+  version:number;status:'derived'|'unavailable';reason?:string;size?:{name:string;value:number;symbol:string;origin:'parameter'|'literal'|'derived'|'length'}|null;minimum?:number;maximum?:number;records:CountFormula[];notes?:{line:number;kind:'always-false'|'data-dependent'}[];complexity?:string;degree?:number;partial?:boolean}
 export interface Trace {
   language?:Language;entry?:string;status:'completed'|'error'|'limited';steps:Step[];output?:string;result?:Value;
   error?:{code:string;message:string;line:number}|null;operations?:number;

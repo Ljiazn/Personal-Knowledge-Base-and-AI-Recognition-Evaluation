@@ -72,6 +72,51 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(a['degree'],1)
         self.assertEqual(a['records'][0]['predicted'],8)
 
+    def test_probe_across_languages_and_sizes(self):
+        bodies = {
+            'java':'static int f(int n){int t=0;for(int i=1;i<n;i++){for(int j=i+1;j<=n;j++){t+=1;}}return t;}',
+            'c':'int f(int n){int t=0;for(int i=1;i<n;i++){for(int j=i+1;j<=n;j++){t+=1;}}return t;}',
+            'javascript':'function f(n){let t=0;for(let i=1;i<n;i++){for(let j=i+1;j<=n;j++){t+=1;}}return t;}',
+            'python':'def f(n):\n t=0\n for i in range(1,n):\n  for j in range(i+1,n+1):\n   t+=1\n return t'
+        }
+        for lang,code in bodies.items():
+            with self.subTest(lang=lang):
+                a=self.derived(code,lang,args=[8])
+                j=max(i for i,r in enumerate(a['records']) if r['kind']=='loop')
+                self.assertEqual([(p['n'],p['counts'][j]) for p in a['checks']],[(1,0),(2,1),(16,120)])
+
+    def test_fixed_literal_and_reverse_order(self):
+        a=self.derived('n=4\nfor i in range(n,0,-1):\n for j in range(i):\n  pass',entry='')
+        self.assertEqual(a['records'][-1]['exampleTerms'],[4,3,2,1])
+        self.assertEqual(a['checks'][-1]['counts'][-1],136)
+
+    def test_lucky_match_is_not_proof(self):
+        for code in [
+            'def f(n):\n for i in range(0,n,n+1):\n  pass',
+            'def f(n):\n k=1\n for i in range(n):\n  for j in range(k):\n   pass\n  k=k+1'
+        ]:
+            a=self.run_code(code,args=[1])['analysis']
+            self.assertEqual(a['status'],'unavailable')
+            self.assertEqual(a['records'],[])
+
+    def test_disagreement_removes_formula_and_bound(self):
+        from unittest.mock import patch
+        from engine import Engine
+        probe=Engine(dict(language='python',source='pass'))
+        with patch.object(Engine,'probe',return_value=probe):
+            r=self.run_code('def f(n):\n for i in range(n):\n  pass',args=[8])
+        self.assertEqual(r['analysis']['reason'],'COUNTEREXAMPLE')
+        self.assertEqual(r['complexity']['estimate'],'unknown')
+        self.assertEqual(r['analysis']['counterexample']['predicted'],2)
+        self.assertEqual(r['analysis']['counterexample']['measured'],0)
+        self.assertEqual(r['analysis']['records'],[])
+
+    def test_limited_checks_are_not_matches(self):
+        code='def f(n):\n for i in range(n):\n  for j in range(n):\n   for k in range(n):\n    pass'
+        a=self.derived(code,args=[2])
+        self.assertEqual(a['checks'][-1],dict(n=16,status='skipped'))
+        self.assertNotIn('checks',self.run_code(code,args=[16])['analysis'])
+
     def test_descending_and_inclusive(self):
         for code,lang in [('def f(n):\n for i in range(n,0,-1):\n  pass','python'),('int f(int n){for(int i=n;i>0;i--){}return 0;}','c')]:
             a=self.derived(code,lang,args=[5]); self.assertEqual(a['records'][0]['formula'],'n')
