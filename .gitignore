@@ -13,6 +13,8 @@ data/
 !/cle/src/data/
 /cle/src/data/*
 !/cle/src/data/releases.json
+!/cle/src/data/blog.ts
+!/cle/src/data/articles.ts
 uploads/
 .idea/
 .vscode/

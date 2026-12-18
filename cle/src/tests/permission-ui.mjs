@@ -3,7 +3,7 @@ import {createRouter,createMemoryHistory} from 'vue-router'
 import ModelsView from '../views/ModelsView.vue'
 import UploadView from '../views/UploadView.vue'
 import BillingView from '../views/BillingView.vue'
-import {api,tokenStorage} from '../api/client.ts'
+import {api,tokenStorage,ApiClientError} from '../api/client.ts'
 import {authStore} from '../stores/auth.ts'
 const fixture=document.getElementById('fixture'),checks=[]
 const assert=(value,label)=>{if(!value)throw new Error(label);checks.push(label)}
@@ -34,5 +34,12 @@ try{
  assert(authStore.has('dashboard:read')&&!authStore.has('experiment:run')&&tokenStorage.get()==='synthetic-permission-session','Refreshing access updates the current account without logging it out')
  api.me=async()=>{throw new Error('Synthetic network interruption')};await authStore.ensureUser(true)
  assert(authStore.has('dashboard:read'),'A failed background access refresh retains the last verified account')
+ authStore.state.user=null
+ api.me=async()=>{throw new ApiClientError('RATE_LIMIT_EXCEEDED','Slow down',429)}
+ assert(!await authStore.ensureUser() && authStore.state.rateLimited && authStore.token && !authStore.has('dashboard:read'),'Rate limiting retains the token but grants no access')
+ api.me=async()=>user
+ assert(await authStore.ensureUser() && !authStore.state.rateLimited,'Retry verifies the session before restoring access')
+ api.me=async()=>{throw new ApiClientError('UNAUTHORIZED','Expired',401)}
+ assert(!await authStore.ensureUser(true) && !authStore.token && !authStore.state.user,'An expired session still requires sign-in')
  document.getElementById('results').textContent=`PASS (${checks.length} assertions)\n`+checks.join('\n');document.documentElement.dataset.result='passed'
 }catch(error){document.getElementById('results').textContent=error.stack;document.documentElement.dataset.result='failed'}finally{app?.unmount();Object.assign(api,original);authStore.clearSession()}

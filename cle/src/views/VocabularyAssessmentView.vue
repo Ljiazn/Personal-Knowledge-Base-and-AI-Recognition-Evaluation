@@ -2,8 +2,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, RouterLink, useRoute } from 'vue-router'
 import { uiLanguage } from '@/i18n'
-import LanguageToggle from '@/components/LanguageToggle.vue'
-import BrandMark from '@/components/BrandMark.vue'
 import AmbientWaves from '@/components/AmbientWaves.vue'
 import SelectField from '@/components/SelectField.vue'
 import { authStore } from '@/stores/auth'
@@ -111,7 +109,6 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', beforeUnload)
 
 <template>
   <div class="assessment-page">
-    <header class="assessment-header"><RouterLink to="/" class="assessment-brand"><BrandMark />{{ t('个人知识库', 'Personal Knowledge Base') }}</RouterLink><nav><RouterLink :to="authStore.state.user ? '/app/home' : '/'">{{ t('返回首页', 'Back home') }}</RouterLink><LanguageToggle /></nav></header>
     <main>
       <template v-if="screen === 'intro'">
         <section class="assessment-intro"><AmbientWaves /><p class="assessment-kicker">A FEW WORDS. A CLEARER START.</p><h1 ref="heading" tabindex="-1">{{ t('从认识的词，', 'Start with what you know. ') }}<br v-if="uiLanguage === 'zh'" /><span>{{ t('找到下一步。', 'Find your next step.') }}</span></h1><p>{{ t('不用先选词书。花几分钟了解自己的词汇基础，再决定从哪里开始。', 'Before choosing a word book, take a few minutes to explore your vocabulary.') }}</p></section>

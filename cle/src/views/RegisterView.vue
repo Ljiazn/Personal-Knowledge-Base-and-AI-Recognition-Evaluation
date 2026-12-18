@@ -3,7 +3,6 @@ import { uiText } from '@/i18n'
 
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
-import BrandMark from '@/components/BrandMark.vue'
 import studyPhoto from '@/assets/seaside-study.jpg'
 import AppIcon from '@/components/AppIcon.vue'
 import { api, ApiClientError } from '@/api/client'
@@ -59,7 +58,6 @@ async function submit() {
 
 <template>
   <div class="login-page register-page reading-login">
-    <RouterLink to="/" class="login-brand"><BrandMark />{{ uiText('个人知识库') }}</RouterLink>
     <section class="login-panel register-panel">
       <div class="login-copy">
         <span class="login-icon"><AppIcon name="users" :size="24" /></span>

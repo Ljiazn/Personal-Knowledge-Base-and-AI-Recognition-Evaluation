@@ -4,6 +4,7 @@ import { uiText } from '@/i18n'
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import NotificationCenter from '@/components/NotificationCenter.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import { researchApi,type Hit,type SavedSearch } from '@/api/research'
 import { authStore } from '@/stores/auth'
 import { createRequestGuard } from '@/lib/requestGuard'
@@ -26,7 +27,7 @@ onMounted(()=>window.addEventListener('keydown',key))
 onBeforeUnmount(()=>{searchGuard.cancel();savedGuard.cancel();clearTimeout(debounce);window.removeEventListener('keydown',key)})
 </script>
 <template>
- <button v-if="authStore.has('research:use')" class="workspace-search-button" @click="open">{{ uiText('搜索') }} <kbd>Ctrl K</kbd></button>
+ <button v-if="authStore.has('research:use')" class="workspace-search-button" aria-keyshortcuts="Control+k Meta+k" @click="open"><span class="search-label">{{ uiText('搜索') }}</span><kbd aria-hidden="true">ctrl k</kbd><AppIcon name="search" :size="17" /></button>
  <NotificationCenter />
  <dialog ref="dialog" class="command-dialog" :aria-label="uiText('全局搜索')" @click="backdrop" @cancel.prevent="close" @close="searchGuard.cancel();savedGuard.cancel()"><div class="command-head"><input ref="searchInput" v-model="query" role="combobox" aria-controls="command-results" :aria-expanded="true" :aria-activedescendant="active>=0?'command-hit-'+active:undefined" autocomplete="off" maxlength="160" :placeholder="uiText('搜索笔记、资料、图片识别结果…')" :aria-label="uiText('全局搜索')" @keydown="navigate"/><button @click="close" :aria-label="uiText('关闭搜索')">Esc</button></div><div v-if="saved.length&&!query" class="command-shortcuts"><span>{{ uiText('常用搜索') }}</span><button v-for="row in saved.slice(0,6)" :key="row.id" @click="useSaved(row)">{{ row.name }}</button></div><p v-if="error" role="alert">{{ uiText(error) }}</p><p v-if="loading" role="status">{{ uiText('正在搜索…') }}</p><div id="command-results" class="command-results" role="listbox" :aria-label="uiText('搜索结果')" :aria-busy="loading"><button v-for="(h,index) in hits" :id="'command-hit-'+index" :key="h.kind+h.id" role="option" :aria-label="h.title" :aria-selected="index===active&&!loading" :disabled="loading" @mouseenter="active=index" @click="go(sourcePath(h))"><small>{{ h.kind }}</small><strong><SearchHighlight :text="h.title" :query="appliedQuery"/></strong><span><SearchHighlight :text="h.excerpt" :query="appliedQuery"/></span></button><p v-if="!loading&&!hits.length">{{ uiText('没有找到可访问的资料。') }}</p></div><footer><span>{{ uiText('↑↓ 选择 · Enter 打开') }}</span><button @click="go('/app/research?tab=bookmarks')">{{ uiText('我的收藏') }}</button><button @click="go('/app/research?tab=search&q='+encodeURIComponent(query))">{{ uiText('全部结果与筛选 →') }}</button></footer></dialog>
 </template>

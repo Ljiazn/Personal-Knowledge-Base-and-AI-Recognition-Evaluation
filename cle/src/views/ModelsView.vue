@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import LanguageToggle from '@/components/LanguageToggle.vue'
 import AmbientWaves from '@/components/AmbientWaves.vue'
 import AppIcon from '@/components/AppIcon.vue'
-import AppLogo from '@/components/AppLogo.vue'
-import { uiText } from '@/i18n'
+import { uiLanguage, uiText } from '@/i18n'
 import { authStore } from '@/stores/auth'
 
 const route = useRoute()
@@ -22,6 +20,10 @@ const providers = [
   { id: 'LLAMA', name: 'Llama', initial: 'L', subtitle: 'Groq · Together', tone: 'sage' },
   { id: 'CUSTOM', name: '自定义服务', initial: '+', subtitle: 'OpenAI compatible', tone: 'violet' },
 ]
+const query = ref('')
+const filtered = computed(() => providers.filter(item =>
+  [item.name, uiText(item.name), item.id, item.subtitle].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())
+))
 const canConfigure = computed(() => !authStore.state.user || authStore.has('personal-ai:manage'))
 function target(id: string) {
   const path = `/app/settings?section=ai&provider=${id}`
@@ -30,12 +32,17 @@ function target(id: string) {
 </script>
 <template>
   <div :class="{ 'models-public-shell': isPublic }">
-    <header v-if="isPublic" class="docs-public-nav"><RouterLink to="/"><AppLogo /></RouterLink><nav><RouterLink to="/">{{ uiText('首页') }}</RouterLink><RouterLink to="/docs">{{ uiText('文档') }}</RouterLink></nav><div><LanguageToggle /><RouterLink :to="authStore.state.user ? '/app/home' : '/login'" class="pp-enter-button">{{ uiText('进入平台') }} <AppIcon name="arrow" :size="15" /></RouterLink></div></header>
     <component :is="isPublic ? 'main' : 'div'" class="page-stack models-page provider-catalog" :class="{ 'models-page--public': isPublic }">
       <section class="provider-intro water-surface"><AmbientWaves variant="pool" /><div><p class="page-kicker">YOUR MODELS, YOUR SPACE</p><h2>{{ uiText('选择你的 AI') }}</h2><p>{{ uiText('从熟悉的名字开始。选择服务，再连接自己的模型。') }}</p></div><span class="provider-intro-note"><i />{{ uiText('按账号独立配置') }}</span></section>
       <p v-if="!canConfigure" class="inline-alert" role="status">{{ uiText('当前账号没有个人 AI 配置权限，可联系管理员调整。') }}</p>
+      <input v-model="query" class="field-input provider-filter" type="search" maxlength="80"
+        :placeholder="uiLanguage === 'en' ? 'Type to filter' : '输入名称筛选'"
+        :aria-label="uiLanguage === 'en' ? 'Filter providers' : '筛选模型服务'" />
+      <p v-if="!filtered.length" role="status">{{ uiLanguage === 'en' ? 'No matching providers.' : '没有找到匹配的服务。' }}
+        <button type="button" class="table-action" @click="query = ''">{{ uiLanguage === 'en' ? 'Clear filter' : '清空筛选' }}</button>
+      </p>
       <section class="provider-grid" :aria-label="uiText('AI 服务')">
-        <article v-for="(item, index) in providers" :key="item.id" class="provider-card" :class="`provider-tone--${item.tone}`">
+        <article v-for="(item, index) in filtered" :key="item.id" class="provider-card" :class="`provider-tone--${item.tone}`">
           <div class="provider-card-top"><span class="provider-monogram" aria-hidden="true">{{ item.initial }}</span><small>{{ String(index + 1).padStart(2, '0') }}</small></div>
           <div><h3>{{ uiText(item.name) }}</h3><p>{{ item.subtitle }}</p></div>
           <RouterLink v-if="canConfigure" :to="target(item.id)" class="provider-select" :aria-label="`${uiText('选择服务')} ${uiText(item.name)}`"><span>{{ uiText('选择服务') }}</span><AppIcon name="arrow" :size="19" /></RouterLink>

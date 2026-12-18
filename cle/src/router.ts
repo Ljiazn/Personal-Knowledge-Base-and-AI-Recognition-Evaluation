@@ -8,8 +8,11 @@ const router = createRouter({
   routes: [
     { path: '/offline', component: () => import('@/views/OfflineView.vue') },
     { path: '/', name: 'home', component: HomeView },
+    { path: '/blog', name: 'blog', component: () => import('@/views/BlogView.vue') },
+    { path: '/blog/:slug', name: 'blog-post', component: () => import('@/views/BlogView.vue') },
     { path: '/vocabulary-test', name: 'vocabulary-assessment', component: () => import('@/views/VocabularyAssessmentView.vue') },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
+    { path: '/session-retry', name: 'session-retry', component: () => import('@/views/SessionRetryView.vue') },
     { path: '/forgot-password', component: () => import('@/views/AccountRecoveryView.vue') },
     { path: '/reset-password', component: () => import('@/views/AccountRecoveryView.vue') },
     { path: '/verify-email', component: () => import('@/views/AccountRecoveryView.vue') },
@@ -71,6 +74,11 @@ const router = createRouter({
 router.beforeEach(async to => {
   if (!to.matched.some(record => record.meta.requiresAuth)) return true
   const user = await authStore.ensureUser()
+  if (!user && authStore.token) {
+    // A temporary failure to verify a session grants no access. Keep the
+    // destination in history state, out of the URL and any request logs.
+    return { name: 'session-retry', state: { requestedPath: to.fullPath }, replace: true }
+  }
   if (!user) return { name: 'login', query: { redirect: to.fullPath } }
   if (to.name === 'note-edit' && !authStore.has('note:write') && authStore.has('note:read')) return { name: 'note-read', params: { id: to.params.id } }
   const permission = to.meta.permission as string | undefined

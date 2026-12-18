@@ -1,11 +1,19 @@
 {
   "version": "0.16",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "title": {
     "zh": "新版首页、素笺主题与工作台排版",
     "en": "A new home page, Writing paper theme and workspace layout"
   },
   "added": [
+    {
+      "zh": "新增双语博客和三篇学习手记。可按主题、年份筛选，打开文章后返回原筛选。博客只展示专门编写的公开文章，不会发布个人笔记。",
+      "en": "A bilingual blog with three study articles, topic and year filters, reading times and direct links. Only editorial articles are public. Personal notes remain private."
+    },
+    {
+      "zh": "站内长页增加阅读进度线和回到顶部按钮。电脑端统一固定导航与页脚，模型目录支持按服务名筛选。",
+      "en": "Added a reading progress line and back-to-top control on long pages, consistent desktop navigation and footer, and a provider name filter."
+    },
     {
       "zh": "电脑端首页和工作台采用左文右图的阅读布局。首页固定导航和页脚，顶部细线显示阅读进度。常用入口包含站内信、笔记、背单词、代码和识别实验，点击最近更新可直接展开版本说明。",
       "en": "On desktop the home page and workspace pair text with a photo. Home has fixed navigation, a reading progress line and a slim footer. Shortcuts include inbox, notes, vocabulary, code and image tools. Recent updates open the relevant release."
@@ -16,6 +24,10 @@
     }
   ],
   "fixed": [
+    {
+      "zh": "打开受保护页面时，如果因请求过多或网络故障暂时无法核实登录状态，页面会提示稍后重试。重试成功后返回原页面，登录过期仍需重新登录。",
+      "en": "When a rate limit or connection problem prevents a session check, retry without losing your place. Expired sessions still require sign-in."
+    },
     {
       "zh": "修复窄屏通知列表超出屏幕的问题，确保「查看详情」和「已读」可见。启动器、安装指南和下载链接已更新至新的 GitHub 仓库地址。",
       "en": "Kept notification actions on screen at narrow widths. Updated the launcher, installation guides and download links to the current GitHub repository."

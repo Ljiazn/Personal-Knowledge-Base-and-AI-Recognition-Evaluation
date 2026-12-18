@@ -47,14 +47,8 @@ onMounted(load)
 
 <template>
   <div class="shared-page">
-    <header class="shared-nav">
-      <RouterLink to="/" class="shared-brand">{{ uiText('个人知识库与 AI 识别评测') }}</RouterLink>
-      <RouterLink :to="{ name: 'notes' }" class="shared-back">
-        <AppIcon name="note" :size="16" /> {{ uiText('我的笔记') }}
-      </RouterLink>
-    </header>
-
     <main class="shared-main">
+      <RouterLink :to="{ name: 'notes' }" class="shared-back">← {{ uiText('我的笔记') }}</RouterLink>
       <p v-if="loading" class="shared-loading"><span class="mini-loader" /> {{ uiText('正在加载分享内容…') }}</p>
 
       <section v-else-if="error" class="panel shared-error">

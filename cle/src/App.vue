@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterView, useRoute } from 'vue-router'
-import LanguageToggle from '@/components/LanguageToggle.vue'
+import PublicHeader from '@/components/PublicHeader.vue'
+import ReadingFrame from '@/components/ReadingFrame.vue'
 import ToastStack from '@/components/ToastStack.vue'
 import AppUpdateNotice from '@/components/AppUpdateNotice.vue'
 import { useMotionPreferences } from '@/lib/motion'
@@ -13,14 +14,14 @@ const route = useRoute()
 </script>
 
 <template>
+  <PublicHeader v-if="route.path !== '/' && !route.path.startsWith('/app/')" />
   <RouterView />
-  <div v-if="!['/', '/docs', '/models', '/updates', '/vocabulary-test'].includes(route.path) && !route.path.startsWith('/app')" class="public-language"><LanguageToggle /></div>
+  <ReadingFrame />
   <ToastStack />
   <AppUpdateNotice />
 </template>
 
 <style>
-.public-language{position:fixed;z-index:30;top:22px;right:28px}
 html[lang=en-US] .workspace-header{flex-wrap:wrap;row-gap:10px}
 html[lang=en-US] .workspace-quick{flex-wrap:wrap}
 html[lang=en-US] .workspace-brand small{letter-spacing:.08em}

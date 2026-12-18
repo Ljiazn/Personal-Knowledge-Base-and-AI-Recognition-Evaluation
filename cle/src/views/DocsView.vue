@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import HelpHint from '@/components/HelpHint.vue'
 import { firstSteps } from '@/lib/firstSteps'
-import LanguageToggle from '@/components/LanguageToggle.vue'
 import { uiText } from '@/i18n'
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -150,8 +149,7 @@ async function copyCode() {
 
 <template><div class="lab-docs guide-page">
   <header class="lab-header">
-    <nav :aria-label="uiText('当前位置')"><RouterLink to="/">HOME</RouterLink><span>/</span><span>GUIDE</span></nav>
-    <div class="lab-header-links"><LanguageToggle /><RouterLink to="/app/home">{{ uiText('工作台') }}</RouterLink><RouterLink to="/app/upload">{{ uiText('实验台') }}</RouterLink><a href="/swagger-ui.html" target="_blank" rel="noreferrer">API Reference</a></div>
+    <div class="lab-header-links"><RouterLink to="/app/home">{{ uiText('工作台') }}</RouterLink><RouterLink to="/app/upload">{{ uiText('实验台') }}</RouterLink><a href="/swagger-ui.html" target="_blank" rel="noreferrer">API Reference</a></div>
     <details ref="directory" class="lab-contents" @keydown.esc="closeDirectory(); directory?.querySelector('summary')?.focus()">
       <summary>{{ uiText('查找与目录') }}</summary>
       <div class="guide-directory">

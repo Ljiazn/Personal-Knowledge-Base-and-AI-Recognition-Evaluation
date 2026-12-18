@@ -9,7 +9,8 @@ const state = reactive<{
   user: UserView | null
   loading: boolean
   initialized: boolean
-}>({ user: null, loading: false, initialized: false })
+  rateLimited: boolean
+}>({ user: null, loading: false, initialized: false, rateLimited: false })
 
 export const authStore = {
   state,
@@ -48,6 +49,7 @@ export const authStore = {
     } finally { if (tokenStorage.generation() === generation) state.loading = false }
   },
   async ensureUser(refresh = false) {
+    state.rateLimited = false
     if (!refresh && state.user && tokenStorage.get()) return state.user
     if (state.user && !tokenStorage.get()) authStore.clearSession()
     if (!tokenStorage.get()) {
@@ -67,6 +69,7 @@ export const authStore = {
     } catch (reason) {
       if (!isCurrent()) return state.user
       if (refresh && !(reason instanceof ApiClientError && reason.status === 401)) return state.user
+      state.rateLimited = reason instanceof ApiClientError && reason.status === 429
       if (reason instanceof ApiClientError && reason.status === 401) tokenStorage.clear()
       state.user = null
       return null

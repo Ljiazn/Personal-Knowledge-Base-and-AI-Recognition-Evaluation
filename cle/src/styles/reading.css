@@ -23,10 +23,39 @@
 .workspace-header .workspace-brand { font-size: 17px; font-weight: 500; }
 .workspace-header .workspace-brand .brand-mark { height: 26px; width: 26px; color: var(--ink-strong); }
 .workspace-header .workspace-tools { position: relative; right: 0; top: 0; gap: 14px; }
+.workspace-search-button .search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 901px) {
-  .portal-app .workspace-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; }
-  .workspace-header .workspace-tools { grid-area: 1 / 2; }
-  .workspace-header .workspace-quick { grid-column: 1 / -1; }
+  html { scroll-padding-block: 70px 48px; }
+  .portal-app .workspace-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    max-width: none;
+    min-height: 57px;
+    column-gap: 12px;
+    padding: 0 max(15px, (100% - 926px) / 2);
+    background: var(--paper);
+    border-color: var(--line-soft);
+    font: 300 16px/1.5 Roboto, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .workspace-header .workspace-breadcrumb > span,
+  .workspace-header .workspace-brand :is(small, .brand-mark),
+  .workspace-header .workspace-quick :is(.quick-link,.quick-measure-item) > svg { display: none; }
+  .workspace-header .workspace-breadcrumb .workspace-brand { font-size: 20px; font-weight: 300; color: var(--ink); white-space: nowrap; }
+  .portal-app .workspace-header .workspace-tools { grid-area: 1 / 3; gap: 5px; }
+  .portal-app .workspace-header .workspace-quick { grid-area: 1 / 2; font: inherit; margin: 0; justify-content: end; }
+  .workspace-header .workspace-quick .quick-overflow { margin-left: 0; }
+  .workspace-header .workspace-quick :is(.quick-link,.quick-measure-item,.quick-overflow>summary,.quick-more-measure) { padding: 7px 5px; color: var(--ink); }
+  .workspace-header .workspace-tools .workspace-search-button { display: flex; align-items: center; gap: 5px; padding: 5px; }
+  .workspace-header .workspace-tools .workspace-search-button kbd { margin: 0; color: inherit; font-weight: 400; font-family: inherit; font-size: 16px; }
+  .workspace-header .workspace-tools :is(.language-toggle,.motion-toggle,.topbar-tool) { min-width: 30px; width: auto; padding-inline: 5px; color: var(--ink); }
+  .workspace-header .workspace-tools :is(.workspace-search-button,.topbar-tool,.language-toggle,.motion-toggle):hover { color: var(--green); }
+  .portal-app .workspace-header .workspace-tools .workspace-directory-body { max-height: calc(100dvh - 110px); }
+  .portal-app .app-content:not(.app-content--reader) { padding-top: 48px; }
 }
 .workspace-tools :is(.language-toggle,.motion-toggle,.workspace-directory>summary) { border: 0; background: transparent; color: var(--ink); }
 .workspace-tools .workspace-directory>summary { padding-inline: 4px; font-size: 14px; }
@@ -126,14 +155,11 @@
   justify-content: space-between;
   gap: 46px;
   width: min(920px, calc(100% - 56px));
-  margin: auto;
-  padding-bottom: 48px;
+  margin: 48px auto 0;
+  min-height: 0;
+  padding: 0 0 76px;
+  background: var(--canvas);
 }
-.reading-login .login-brand {
-  grid-column: 1/-1; display: flex; align-items: center; gap: 10px; position: static;
-  border-bottom: 1px solid var(--line); min-height: 58px; color: var(--ink); text-decoration: none; font-size: 16px;
-}
-.reading-login .login-brand .brand-mark { width: 26px; height: 26px; color: var(--ink); }
 .reading-login .login-panel { padding: 0; margin: 0; width: 100%; }
 .reading-login :is(.login-copy,.login-footnote,.login-register-link) { text-align: left; }
 .reading-login .login-copy h1 { font-size: 34px; font-weight: 400; }
@@ -188,8 +214,7 @@ body .shared-page .shared-note-head h1 { font-weight: 400; line-height: 1.4; }
 .guide-page .lab-detail :is(.code-listing,pre) { background: var(--code-paper); }
 .guide-page .lab-detail a:not(.code-symbol,.code-line-number), .guide-page .lab-prose a:not(.heading-anchor) { text-decoration: none; }
 .guide-page :is(.lab-detail,.lab-prose) a:hover { text-decoration: underline; }
-body .updates-page { max-width: 984px; }
-body .updates-page .updates-nav { min-height: 60px; margin-bottom: 32px; }
+body .updates-page { width: min(926px, calc(100% - 36px)); margin: 48px auto 0; padding-bottom: 75px; }
 body .release-history .release-current { border-radius: 4px; background: none; }
 body .release-history .release-entry { padding-block: 24px; }
 body .release-history .release-entry summary { color: var(--green); font-weight: 400; }
@@ -198,7 +223,60 @@ body .provider-catalog .provider-card { border-radius: 5px; box-shadow: none; }
 body .provider-catalog .provider-intro, body .assessment-page .assessment-intro { padding-block: 40px 28px; }
 body .provider-catalog .provider-intro h2, body .assessment-page .assessment-intro h1 { font-size: clamp(30px, 4vw, 38px); font-weight: 400; }
 body .provider-catalog .provider-intro>.ambient-waves, body .assessment-page .assessment-intro>.ambient-waves { opacity: .16; }
-body .assessment-page .assessment-header { padding-block: 13px; }
+.provider-catalog .provider-filter { width: min(350px,100%); border: 1px solid var(--muted); background: var(--paper); }
+.guide-page .lab-header { min-height: 0; padding: 16px max(18px,(100% - 926px)/2); }
+.guide-page .lab-header-links { margin-top: 0; padding-right: 100px; flex-wrap: wrap; gap: 8px 20px; }
+.guide-page .lab-contents { right: max(18px,(100% - 926px)/2); top: 16px; }
+.guide-page .lab-footer { padding-bottom: 68px; }
+.portal-app .reader-actions { flex-wrap: wrap; }
+@media (min-width: 901px) {
+  .portal-app .app-content, .guide-page, .updates-page, .shared-page, .models-public-shell, .assessment-page, .reading-login, .recovery-page {
+    font-family: Roboto, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-weight: 300;
+  }
+  .portal-app .app-content .page-intro h2, .portal-app .app-content .page-heading h1, .guide-page .lab-row-intro h1, body .release-history .release-intro h2,
+  .portal-app .app-content .research-intro h1, body .provider-catalog .provider-intro h2, body .assessment-page .assessment-intro h1,
+  .reading-login .login-copy h1, body .shared-page .shared-note-head h1 {
+    font: 300 40px/1.2 Roboto, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0 0 8px; letter-spacing: normal;
+  }
+  .portal-app .app-content>.workspace-page-waves, .portal-app :is(.page-intro,.research-intro,.page-heading) .page-kicker,
+  .provider-catalog .provider-intro :is(.ambient-waves,.page-kicker), .assessment-page .assessment-intro .ambient-waves { display: none; }
+  .portal-app .app-content .page-intro p:last-child { margin: 8px 0; font-size: 14px; line-height: 1.5; }
+  .portal-app .app-content .page-intro { border-bottom: 1px solid var(--line-soft); }
+  .portal-app .app-content :is(.note-reader-page,.provider-catalog,.personal-settings,.vocabulary-page),
+  body .shared-page .shared-main, body .models-public-shell .models-page--public, body .assessment-page {
+    width: min(926px,calc(100% - 30px)); margin-inline: auto; padding-inline: 0;
+  }
+  .portal-app .app-content :is(.panel,.lab-editor,.lab-replay,.lab-history,.learning-panel,.learning-list,.learning-sidebar,.settings-card,.kb-card,.review-queue,.vocab-book-summary,.vocab-study-card,.group-main,.mail-reader,.research-card) {
+    background: var(--paper); border: 0; border-radius: 0; border-top: 1px solid var(--line); box-shadow: none;
+  }
+  .portal-app .app-content .learning-note-row { border-radius: 0; border-bottom: 1px solid var(--line-soft); padding-block: 24px; }
+  .portal-app .app-content .learning-note-row h3 { font-size: 24px; color: var(--ink); font-weight: 300; }
+  .portal-app .app-content .learning-note-row p { font-size: 16px; line-height: 1.5; }
+  .portal-app .note-reader-page .markdown-body, .shared-page .markdown-body, .guide-page .lab-prose p { font-size: 16px; line-height: 1.5; color: var(--ink); }
+  :is(.note-reader-page,.shared-page) .markdown-body p { margin-block: 0 16px; }
+  :is(.note-reader-page,.shared-page) .markdown-body hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+  body .shared-page .shared-main { padding-bottom: 80px; }
+  .guide-page .lab-row, .guide-page .lab-footer { max-width: min(926px, calc(100% - 36px)); }
+  .guide-page .lab-row { grid-template-columns: minmax(0,1fr); padding-block: 32px; }
+  .guide-page .lab-row .lab-prose, .guide-page .lab-row .lab-detail { padding: 0; border-left: 0; }
+  .guide-page .lab-detail:not(:empty) { margin-top: 16px; }
+  .guide-page .lab-row .lab-heading { font-weight: 300; }
+  body .models-public-shell .provider-catalog { padding-block: 48px 75px; }
+  body .provider-catalog .provider-intro { padding: 0; border: none; }
+  body .provider-catalog .provider-grid { grid-template-columns: 1fr; gap: 0; }
+  body .provider-catalog .provider-card {
+    display: grid; grid-template-columns: 15% 1fr auto; align-items: center; padding: 28px 0; gap: 20px;
+    border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; background: transparent; box-shadow: none;
+  }
+  body .provider-catalog .provider-card:has(a):hover { box-shadow: none; border-color: var(--line); }
+  body .provider-catalog .provider-card-top { justify-content: center; }
+  body .provider-catalog .provider-card-top small { display: none; }
+  body .provider-catalog .provider-monogram { background: none; line-height: 1; font-size: 32px; font-weight: 300; color: var(--muted); }
+  body .provider-catalog .provider-card h3 { font-size: 20px; font-weight: 400; margin: 0 0 4px; }
+  body .provider-catalog .provider-card p { font-size: 16px; margin: 0; }
+  body .provider-catalog .provider-card .provider-select { padding: 10px 0; border-top: 0; margin: 0; font-size: 15px; }
+}
 body .assessment-page .assessment-mode-picker>label { border-radius: 5px; box-shadow: none; }
 @media (max-width: 900px) {
   .portal-app .workspace-header { width: calc(100% - 48px); }
