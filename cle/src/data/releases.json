@@ -3,7 +3,7 @@
   "releases": [
     {
       "version": "0.17",
-      "status": "ready",
+      "status": "published",
       "date": "2026-12-18",
       "title": {
         "zh": "循环计数与多规模核对",
