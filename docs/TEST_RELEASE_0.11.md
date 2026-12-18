@@ -5,7 +5,7 @@
 ## 安装和升级
 
 1. 安装并启动 Docker Desktop，使用 Linux x64 容器。
-2. 在 [v0.11 发布页](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.11) 下载 Windows 压缩包，完整解压后运行 `0.11.exe`。单独下载 EXE 时，启动器会获取并校验配套运行文件。
+2. 在 [v0.11 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.11) 下载 Windows 压缩包，完整解压后运行 `0.11.exe`。单独下载 EXE 时，启动器会获取并校验配套运行文件。
 3. 首次准备需要网络和磁盘空间，完成后自动打开网站；日常启动复用已有镜像与数据。
 4. 首次管理员账号为 `admin`，初始密码保存在安装目录 `.env` 的 `BOOTSTRAP_ADMIN_PASSWORD`。在启动窗口点击「打开安装目录」可找到它。不要分享此文件。
 

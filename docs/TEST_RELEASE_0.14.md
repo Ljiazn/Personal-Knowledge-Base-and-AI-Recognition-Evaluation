@@ -24,7 +24,7 @@ Java 仍运行在受限教学解释器中。继承、接口、泛型、内部类
 
 ## 安装与更新
 
-从 [v0.14 发布页](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.14) 下载 `0.14.exe`，或完整解压 Windows 包。启动 Docker Desktop（Linux x64 容器）后运行新版启动器。
+从 [v0.14 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.14) 下载 `0.14.exe`，或完整解压 Windows 包。启动 Docker Desktop（Linux x64 容器）后运行新版启动器。
 
 先[备份数据](COMPOSE_BACKUP.md)，关闭旧启动器，再打开新版；不要同时运行多个版本的启动器。首次准备需要下载配套文件，后续复用本地镜像。停止服务和故障处理见[桌面安装说明](TEST_RELEASE_0.11.md)。发布页附 SHA256SUMS；安装目录的 `.env` 含个人配置与初始管理员凭据，不要分享。
 

@@ -4,11 +4,11 @@
 
 ## 下载与打开
 
-1. 在 [v0.1 发布页](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.1) 下载 **PKB-AI-0.1-Windows-x64.zip**。
+1. 在 [v0.1 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.1) 下载 **PKB-AI-0.1-Windows-x64.zip**。
 2. 完整解压，双击 **0.1.exe**。请保留旁边的 `runtime-0.1-r2.zip`，不要在压缩包内直接运行。
 3. 等启动窗口显示「平台已就绪」，浏览器会自动打开。
 
-也可以[直接下载 0.1.exe](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.1/0.1.exe)；首次运行时它会从同一个发布页下载并校验程序文件。旧启动器不会自动变成新版，请重新下载。
+也可以[直接下载 0.1.exe](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/download/v0.1/0.1.exe)；首次运行时它会从同一个发布页下载并校验程序文件。旧启动器不会自动变成新版，请重新下载。
 
 需要 **Windows 10 / 11 x64、Docker Desktop（Linux 容器）和网络**。不需要另装 Java、Node.js 或 Python。建议给 Docker 分配 8 GB 内存，磁盘预留至少 12 GB。首次会下载容器镜像和文件扫描病毒库；日常启动复用本机镜像与数据，不重新编译。训练环境是可选服务，默认不下载训练镜像。
 

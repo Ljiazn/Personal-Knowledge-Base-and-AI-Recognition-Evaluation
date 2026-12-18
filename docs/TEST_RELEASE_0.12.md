@@ -13,7 +13,7 @@
 ## 安装和更新
 
 1. 安装并启动 Docker Desktop，使用 Linux x64 容器。
-2. 在 [v0.12 发布页](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.12) 下载 `0.12.exe`，或完整解压 Windows 包后运行其中的启动器。
+2. 在 [v0.12 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.12) 下载 `0.12.exe`，或完整解压 Windows 包后运行其中的启动器。
 3. 首次准备需要网络，启动器会核验配套文件并打开网站；后续启动复用现有镜像。
 4. 已安装用户先做 [备份](COMPOSE_BACKUP.md)，关闭旧启动窗口，再运行新版。继续沿用 `%LOCALAPPDATA%\PKB-AI\0.1`、原配置和数据卷，不会自动搬运源码版中的账号和笔记。
 

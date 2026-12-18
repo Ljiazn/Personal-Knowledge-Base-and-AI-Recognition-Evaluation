@@ -10,7 +10,7 @@
 
 ## 安装与更新
 
-从 [v0.13 发布页](https://github.com/sunlight1106/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.13) 下载 `0.13.exe`，或完整解压 Windows 包。启动 Docker Desktop（Linux x64 容器）后运行新版启动器。
+从 [v0.13 发布页](https://github.com/Ljiazn/Personal-Knowledge-Base-and-AI-Recognition-Evaluation/releases/tag/v0.13) 下载 `0.13.exe`，或完整解压 Windows 包。启动 Docker Desktop（Linux x64 容器）后运行新版启动器。
 
 更新包含 V49 词库迁移。先[备份数据](COMPOSE_BACKUP.md)，关闭旧启动器，再打开新版；升级保留原安装目录、账号、个人词书与学习进度。首次准备需要下载配套文件，后续复用本地镜像。不要用旧版启动器回退已经升级的数据库。
 
